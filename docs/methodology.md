@@ -130,6 +130,10 @@ accepted from 7 days. A rise is accepted early only when it recovers at least ha
 of the most recent detected drop (`tail_rebound_fast`), because an outbreak looks
 the same as any other rise at onset. Other rises wait for the weekly detector.
 Accepting every rise early was measured: backtest error rose from 4.6% to 10.2%.
+A stricter option, `tail_rise_sustained`, accepts a rise only if every week of its
+window and the last three days are elevated. It was also measured and left off:
+it helps a lasting rise but wrongly accepts a four-week surge that then ends
+(see `docs/model-assessment.md`, section 4.2).
 If the weekly detector has already placed a shift just before the true change,
 the baseline inside the segment can be too short for the test, which then falls
 back to the 42-day window. `tail_z = 0` switches the test off.

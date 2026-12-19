@@ -329,8 +329,8 @@ These matter for how far the results can be trusted.
   shocks have heavier tails than the distribution assumes. Central quantiles are
   also off.
 - **New persistent rises and short history.** A sudden rise that is not a recovery
-  from a drop takes about a month to notice, because early on it cannot be told
-  from an outbreak. Series with under a year of history have roughly 30% to 100%
+  from a drop takes 6 to 8 weeks to notice, because early on it cannot be told
+  from an outbreak, and accepting it sooner was measured to cost more than it gains. Series with under a year of history have roughly 30% to 100%
   more error. Both are measured in
   [`docs/model-assessment.md`](docs/model-assessment.md).
 - **Sparse medicines.** Low-volume series (about 14 units a day) have 7.9% error
@@ -362,7 +362,7 @@ size of each effect):
 3. ~~Faster detection of demand drops and recoveries.~~ **Done**
    (`tail_z` in `config.py`, on by default). Backtest error 4.6% to 4.5%, error on
    the four drop-episode pairs 25.0% to 19.8%, and 38% fewer stock-out days in the
-   simulation. Still open: a new persistent rise takes about a month to notice.
+   simulation. Still open: a new persistent rise takes 6 to 8 weeks to notice.
 4. **Outside outbreak signals**, which are the only route to beating the
    oracle's lead-time error. Needs data this repository does not have.
 

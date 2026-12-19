@@ -26,6 +26,9 @@ VARIANTS = {
     "dropsRebound_mc3": dict(tail_z=3.5, tail_min_days_up=999, tail_rebound_fast=True, tail_min_change=0.3),
     "dropsRebound_z4": dict(tail_z=4.0, tail_min_days_up=999, tail_rebound_fast=True),
     "reb_up42":    dict(tail_z=3.5, tail_min_days_up=42, tail_rebound_fast=True),
+    "final":       dict(),                                          # current default
+    "sustained":   dict(tail_min_days_up=28, tail_rise_sustained=True),
+    "sustained35": dict(tail_min_days_up=35, tail_rise_sustained=True),
 }
 
 

@@ -45,6 +45,7 @@ FORECAST_PARAMS = dict(
     tail_max_days=42,         # longest window tested
     tail_min_days_up=999,     # shortest window accepted for a RISE; 999 = rises only count as recoveries after a drop
     tail_rebound_fast=True,   # accept a rise early if it recovers part of a detected drop
+    tail_rise_sustained=False, # a non-recovery rise must be elevated in every week of its window (see forecast.py)
     tail_step=7,              # window lengths tested: 7, 14, 21, ...
     tail_baseline_days=56,    # baseline the window is compared with
     tail_min_change=0.2,      # ignore changes smaller than this (|log ratio|)

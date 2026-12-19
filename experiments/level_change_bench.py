@@ -34,6 +34,8 @@ VARIANTS = {
     "dropsOnly": dict(tail_z=3.5, tail_min_days_up=999, tail_rebound_fast=False),
     "rebound":  dict(tail_z=3.5, tail_min_days_up=28, tail_rebound_fast=True),
     "final":    dict(tail_z=3.5, tail_min_days_up=999, tail_rebound_fast=True),
+    "sustained": dict(tail_z=3.5, tail_min_days_up=28, tail_rebound_fast=True, tail_rise_sustained=True),
+    "sustained35": dict(tail_z=3.5, tail_min_days_up=35, tail_rebound_fast=True, tail_rise_sustained=True),
     "rebound42": dict(tail_z=3.5, tail_min_days_up=42, tail_rebound_fast=True),
     "win21":    dict(level_window_days=21),
     "minwk2":   dict(shift_min_weeks=2),

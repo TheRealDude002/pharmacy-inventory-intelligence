@@ -355,8 +355,16 @@ class DemandForecaster:
                 continue
             rho, rb = Y / F, Yb / Fb
             llr = 2 * (Y * np.log(rho / rb) - (rho - rb) * F) / p["tail_phi"]
-            if rho > rb and k < p["tail_min_days_up"] and not (rebound and np.log(rho / rb) >= 0.5 * rebound):
-                continue            # a rise must last longer to be believed, unless it is a recovery
+            if rho > rb and not (rebound and np.log(rho / rb) >= 0.5 * rebound):
+                # a rise that is not a recovery must be sustained: long enough, and every week of it elevated
+                if k < p["tail_min_days_up"]:
+                    continue
+                if p["tail_rise_sustained"]:
+                    floor = rb * np.exp(0.5 * np.log(rho / rb))
+                    parts = [(age < 3, 2)] + [((age >= j) & (age < j + 7), 4) for j in range(0, k, 7)]
+                    if any(w.sum() >= need and f[w].sum() > 0 and y[w].sum() / f[w].sum() < floor
+                           for w, need in parts):
+                        continue                # a rise that has just ended, or a bump with gaps, is not lasting
             if llr >= p["tail_z"] ** 2 and abs(np.log(rho / rb)) >= p["tail_min_change"]:
                 if best is None or llr > best[0]:
                     best = (llr, Y, F)

@@ -43,7 +43,7 @@ before using any figure outside this repository.
 | Weekday and annual seasonal shape, shared across a medicine's sites | Strong. Error does not vary by weekday (4.5% to 4.7%) |
 | Robustness to stock-outs, missing records and outbreaks | Strong. This is what separates it from the alternatives (section 5) |
 | Demand quantiles for ordering | Adequate. Delivers about 94% service at a nominal 95%, but the tails are too thin at higher targets |
-| Recognition of sustained level changes | Drops and recoveries after drops: about a week. Other rises: about a month |
+| Recognition of sustained level changes | Drops and recoveries after drops: about a week. Other rises: 6 to 8 weeks |
 
 It does not provide: a forecast for series with under 90 days of history, a
 forecast of when an outbreak will start, any substitution between medicines, or a
@@ -131,10 +131,30 @@ The bench injects 24 drops, 24 rises, 24 temporary drops that end, and 24
 no-change controls into ordinary series
 ([`experiments/level_change_bench.py`](../experiments/level_change_bench.py)).
 The naive version, accepting every rise quickly, was measured and rejected: it
-chased outbreaks and raised backtest error to 10.2%. Even requiring a rise to last
-28 days left error at 6.6%, since the data's outbreaks often last that long. What
-remains unsolved is a new persistent rise that is not a recovery, which still takes
-about a month (bench error about 44% until then).
+chased outbreaks and raised backtest error to 10.2%. Requiring a rise to last 28
+days, tested as one 28-day window, still left error at 6.6%: a window that ends
+soon after an outbreak averages elevated and normal days into a significant-looking
+rise.
+
+A stricter **sustained-rise rule** (`tail_rise_sustained`: every week of the window
+and the last three days must be elevated) fixes that on the bench. A genuinely
+lasting rise is picked up at 28 days instead of at 6 to 8 weeks (error 44% to
+3.7%), with no cost on the no-change controls. On the real data it does not pay:
+
+| Rise rule | Backtest error | Forecasts changed |
+| --- | ---: | ---: |
+| Not accepted early (default) | 4.47% | |
+| Sustained, from 28 days | 4.66% | 5 of 1,991, all worse |
+| Sustained, from 35 days | 4.48% | none to speak of |
+
+One event causes nearly all the damage: a respiratory-illness spike stacked on
+random outbreaks at one site, running about four weeks at 2 to 3 times normal
+demand and then ending abruptly. Single random outbreaks last at most 24 days, but
+longer surges exist, and while one is running it cannot be told from a lasting
+rise. The forecast stayed high after it ended (bias +13% to +162%). The rule is
+left off. What remains unsolved is a new persistent rise that is not a recovery:
+it takes 6 to 8 weeks to be noticed (bench error about 44% until then), and
+accepting it sooner costs more than it gains on this data.
 
 ### 4.3 Short history
 

@@ -178,3 +178,24 @@ def test_fast_test_picks_up_a_recovery_after_a_drop():
     fast = _forecast_ratio(obs, dates, 561, 100.0, **FAST)
     assert slow < 0.7                                            # baseline is still stuck near the low level
     assert fast > 0.85
+
+
+SUSTAINED = dict(tail_z=3.5, tail_min_days_up=28, tail_rebound_fast=True, tail_rise_sustained=True)
+
+
+def test_sustained_rise_rule_accepts_a_lasting_rise_but_not_an_outbreak():
+    # +80% for 28 days and still running: a lasting rise the weekly detector has not yet confirmed
+    obs, dates = _medicine(5, lambda i: 100.0 * (1.8 if i >= 665 else 1.0))
+    off = _forecast_ratio(obs, dates, 692, 180.0)
+    on = _forecast_ratio(obs, dates, 692, 180.0, **SUSTAINED)
+    assert off < 0.75 and on > 0.85                              # accepted early
+    # a 20-day outbreak that has just ended is not mistaken for a lasting rise
+    obs, dates = _medicine(6, lambda i: 100.0 * (1.8 if 660 <= i < 680 else 1.0))
+    off = _forecast_ratio(obs, dates, 682, 100.0)
+    on = _forecast_ratio(obs, dates, 682, 100.0, **SUSTAINED)
+    assert on == pytest.approx(off, rel=1e-9)
+
+
+def test_sustained_rise_rule_is_off_by_default():
+    assert config.FORECAST_PARAMS["tail_rise_sustained"] is False
+    assert config.FORECAST_PARAMS["tail_min_days_up"] >= 999
