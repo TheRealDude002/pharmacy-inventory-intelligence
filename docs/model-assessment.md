@@ -46,7 +46,8 @@ before using any figure outside this repository.
 
 It does not provide: a forecast for series with under 90 days of history, a
 forecast of when an outbreak will start, any substitution between medicines, or a
-measured effect on stock-outs and waste (the inventory simulator is not built).
+measured effect on waste. The inventory simulation ([`simulation.md`](simulation.md))
+measures stock-outs and stock held, but its waste is identical under every policy.
 
 ## 3. Where it is right
 
@@ -261,10 +262,10 @@ than the current negative-binomial layer, as set out in [4.4](#44-tails-of-the-u
 
 | # | Change | Expected effect | Basis |
 | --- | --- | --- | --- |
-| 1 | Replace the negative-binomial quantile with a regime-aware or conformal layer fitted to true-demand residuals | Delivered service matches the target. Costs about 7 points of stock in volatile months, saves in calm ones | Measured gap in 4.4 |
-| 2 | Partial pooling of seasonal shape within a therapeutic category | -2% error overall, -11% to -18% for series with under a year of history | Measured. Most useful for new formulary additions |
-| 3 | Faster, probabilistic change detection for drops and recoveries | Up to -0.4 points of error (about -9%), much of it in waste | Measured ceiling, realistic gain about half |
-| 4 | Build the inventory simulator and run both policies through it | Replaces the argument that the policy reduces stock-outs and waste with a measurement | Not yet measured |
+| 1 | Faster, probabilistic detection of demand level changes (drops and recoveries) | Up to -0.4 points of error. In the simulation, 75% of lost sales fall within 45 days of a level change, and with true structural demand stock-out days fall from 105 to 21 | Measured ([`simulation.md`](simulation.md)). The strongest evidence of any item |
+| 2 | Partial pooling of seasonal shape within a therapeutic category | -2% error overall, -11% to -18% for series with under a year of history | **Done.** Measured. Most useful for new formulary additions |
+| 3 | Replace the negative-binomial quantile with a regime-aware or conformal layer fitted to true-demand residuals | Delivered service matches the target. Costs about 7 points of stock in volatile months | Measured gap in 4.4. In the simulation the 95% target delivers 99.7% fill, so this matters less than it first looked |
+| 4 | Test waste: simulate short-dated supply and demand collapses | Shows whether the expiry-aware cap earns its place | Not measured: the baseline simulation produced no policy-driven waste |
 | 5 | External outbreak signals | -13% to -29% excess stock if the signal is good | Estimate, needs data |
 | 6 | Evaluate on real dispensing data | Tests everything above | None |
 

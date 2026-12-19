@@ -1,0 +1,33 @@
+
+=== glm_new  lost value 8,116
+  within 30d of an outbreak/spike: 7% of lost value, on 13% of days
+  within 45d of a demand level change: 75% of lost value, on 1% of days
+  top 5 pairs hold 99% of lost value; top 10: 100%
+    LOC01 MED022 Insulin glargine 100 IU/mL pen          7,054  (unit cost 21.37)
+    LOC03 MED003 Cephalexin 500 mg capsule                 410  (unit cost 0.27)
+    LOC02 MED002 Azithromycin 250 mg tablet                319  (unit cost 0.42)
+    LOC02 MED023 Insulin regular 100 IU/mL vial            257  (unit cost 9.90)
+    LOC02 MED012 Tramadol 50 mg capsule                     19  (unit cost 0.19)
+  pairs with any stock-out day: 18 of 78; stock-out days: 105
+
+=== flat28_new  lost value 4,803
+  within 30d of an outbreak/spike: 19% of lost value, on 13% of days
+  within 45d of a demand level change: 84% of lost value, on 1% of days
+  top 5 pairs hold 97% of lost value; top 10: 99%
+    LOC01 MED022 Insulin glargine 100 IU/mL pen          3,612  (unit cost 21.37)
+    LOC02 MED023 Insulin regular 100 IU/mL vial            495  (unit cost 9.90)
+    LOC02 MED002 Azithromycin 250 mg tablet                218  (unit cost 0.42)
+    LOC03 MED003 Cephalexin 500 mg capsule                 204  (unit cost 0.27)
+    LOC02 MED025 Beclometasone inhaler 100 mcg             153  (unit cost 6.38)
+  pairs with any stock-out day: 19 of 78; stock-out days: 81
+
+=== legacy  lost value 25,897
+  within 30d of an outbreak/spike: 11% of lost value, on 13% of days
+  within 45d of a demand level change: 33% of lost value, on 1% of days
+  top 5 pairs hold 77% of lost value; top 10: 88%
+    LOC01 MED022 Insulin glargine 100 IU/mL pen         15,839  (unit cost 21.37)
+    LOC03 MED024 Salbutamol inhaler 100 mcg              1,768  (unit cost 4.19)
+    LOC02 MED023 Insulin regular 100 IU/mL vial            891  (unit cost 9.90)
+    LOC01 MED025 Beclometasone inhaler 100 mcg             783  (unit cost 6.27)
+    LOC03 MED003 Cephalexin 500 mg capsule                 703  (unit cost 0.27)
+  pairs with any stock-out day: 75 of 78; stock-out days: 607

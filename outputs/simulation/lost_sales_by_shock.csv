@@ -1,0 +1,11 @@
+arm,lost_total,lost_on_shock_days,lost_on_normal_days,shock_day_share,demand_value_on_shock_days_pct
+flat28_new,4802.5,215.8,4586.8,2.3,2.8
+glm_legacy_rule,14044.9,1420.9,12624.0,2.3,2.8
+glm_new,8116.1,152.0,7964.1,2.3,2.8
+glm_new_90,9089.7,721.8,8367.9,2.3,2.8
+glm_new_99,5873.7,89.7,5784.0,2.3,2.8
+glm_new_no_expiry,9725.7,149.7,9576.0,2.3,2.8
+legacy,25897.3,1470.1,24427.2,2.3,2.8
+legacy_fc_new,13903.3,144.3,13759.0,2.3,2.8
+oracle_new,135.8,68.5,67.2,2.3,2.8
+weekday56_new,6777.6,183.3,6594.3,2.3,2.8

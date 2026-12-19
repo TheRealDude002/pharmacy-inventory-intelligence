@@ -1,0 +1,73 @@
+(single costliest pair under the legacy rule, excluded in lost_excl_top_pair: ('LOC01', 'MED022'))
+                    fill  stockout     waste     lost  inventory  orders  pairs  stockout_days  pairs_ever_out  lost_excl_top_pair  cost_lost1x  cost_lost5x
+arm                                                                                                                                                         
+flat28_new          99.8       0.4  121046.1   4802.5    77982.4    6772     78             81              19              1190.2     137727.6     156937.8
+glm_legacy_rule     98.5       1.9  120989.0  14044.9    69802.6    6890     78            409              70              6136.2     145666.9     201846.6
+glm_new             99.7       0.5  120989.0   8116.1    76940.5    6937     78            105              18              1062.4     140825.4     173289.7
+glm_new_90          99.6       0.6  120989.0   9089.7    73870.8    6934     78            140              35              2057.4     141331.4     177690.3
+glm_new_99          99.8       0.3  120989.0   5873.7    82999.5    6916     78             72               3               679.6     139505.9     163000.7
+glm_new_no_expiry   99.5       0.6  120989.0   9725.7    76771.8    6902     78            140              19              2672.1     142409.3     181312.3
+legacy              98.1       2.8  120989.0  25897.3    69912.7    6761     78            607              75             10058.5     157536.0     261125.0
+legacy_fc_new       99.5       0.7  120989.0  13903.3    77597.6    6737     78            155              28              1869.3     146712.7     202326.0
+oracle_new         100.0       0.1  120989.0    135.8    77887.5    7002     78             21              14               135.8     132989.3     133532.3
+weekday56_new       99.6       0.5  121046.1   6777.6    78056.5    6754     78            115              22              1262.9     139713.9     166824.2
+
+Difference vs legacy (arm minus legacy; fill and stockout in points, others in USD)
+metric             fill  inventory     lost  stockout  waste
+arm                                                         
+flat28_new          1.7     8069.6 -21094.7      -2.4   57.1
+glm_legacy_rule     0.5     -110.2 -11852.3      -0.9    0.0
+glm_new             1.6     7027.8 -17781.2      -2.3    0.0
+glm_new_90          1.5     3958.0 -16807.5      -2.2    0.0
+glm_new_99          1.8    13086.7 -20023.6      -2.5    0.0
+glm_new_no_expiry   1.5     6859.1 -16171.5      -2.2    0.0
+legacy_fc_new       1.5     7684.8 -11993.9      -2.1    0.0
+oracle_new          1.9     7974.7 -25761.5      -2.7    0.0
+weekday56_new       1.6     8143.8 -19119.7      -2.3   57.1
+
+95% intervals
+flat28_new           fill              1.7  [       1.3,        2.2]
+flat28_new           stockout         -2.4  [      -3.0,       -1.9]
+flat28_new           waste            57.1  [       0.0,      171.2]
+flat28_new           lost         -21094.7  [  -49009.3,    -5967.5]
+flat28_new           inventory      8069.6  [    5145.2,    11356.3]
+glm_legacy_rule      fill              0.5  [       0.2,        0.8]
+glm_legacy_rule      stockout         -0.9  [      -1.3,       -0.6]
+glm_legacy_rule      waste             0.0  [       0.0,        0.0]
+glm_legacy_rule      lost         -11852.3  [  -29472.7,    -2344.8]
+glm_legacy_rule      inventory      -110.2  [    -899.0,      787.2]
+glm_new              fill              1.6  [       1.3,        2.1]
+glm_new              stockout         -2.3  [      -2.8,       -1.9]
+glm_new              waste             0.0  [       0.0,        0.0]
+glm_new              lost         -17781.2  [  -38901.4,    -6006.7]
+glm_new              inventory      7027.8  [    4598.1,     9699.2]
+glm_new_90           fill              1.5  [       1.2,        2.0]
+glm_new_90           stockout         -2.2  [      -2.6,       -1.7]
+glm_new_90           waste             0.0  [       0.0,        0.0]
+glm_new_90           lost         -16807.5  [  -37782.5,    -4993.9]
+glm_new_90           inventory      3958.0  [    2567.8,     5563.7]
+glm_new_99           fill              1.8  [       1.3,        2.2]
+glm_new_99           stockout         -2.5  [      -3.0,       -2.0]
+glm_new_99           waste             0.0  [       0.0,        0.0]
+glm_new_99           lost         -20023.6  [  -44819.4,    -6269.4]
+glm_new_99           inventory     13086.7  [    8541.8,    18004.6]
+glm_new_no_expiry    fill              1.5  [       1.1,        1.9]
+glm_new_no_expiry    stockout         -2.2  [      -2.6,       -1.8]
+glm_new_no_expiry    waste             0.0  [       0.0,        0.0]
+glm_new_no_expiry    lost         -16171.5  [  -35900.7,    -5365.9]
+glm_new_no_expiry    inventory      6859.1  [    4508.1,     9477.5]
+legacy_fc_new        fill              1.5  [       1.1,        1.9]
+legacy_fc_new        stockout         -2.1  [      -2.5,       -1.7]
+legacy_fc_new        waste             0.0  [       0.0,        0.0]
+legacy_fc_new        lost         -11993.9  [  -21836.1,    -5150.7]
+legacy_fc_new        inventory      7684.8  [    5141.8,    10428.3]
+oracle_new           fill              1.9  [       1.4,        2.5]
+oracle_new           stockout         -2.7  [      -3.5,       -2.0]
+oracle_new           waste             0.0  [       0.0,        0.0]
+oracle_new           lost         -25761.5  [  -61039.8,    -6726.2]
+oracle_new           inventory      7974.7  [    4765.8,    11956.2]
+weekday56_new        fill              1.6  [       1.2,        2.0]
+weekday56_new        stockout         -2.3  [      -2.7,       -1.8]
+weekday56_new        waste            57.1  [       0.0,      171.2]
+weekday56_new        lost         -19119.7  [  -43340.0,    -5839.6]
+weekday56_new        inventory      8143.8  [    5319.6,    11193.7]
