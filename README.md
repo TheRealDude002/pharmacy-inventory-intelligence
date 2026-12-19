@@ -97,7 +97,7 @@ spikes, which no forecaster can know in advance.
 
 | Model | Error vs forecastable demand | Error vs true demand over the lead time | Bias | Excess stock for 95% service |
 | --- | ---: | ---: | ---: | ---: |
-| **Pooled Poisson GLM (this project)** | **4.6%** | **8.5%** | +0.9% | **26.5%** |
+| **Pooled Poisson GLM (this project)** | **4.5%** | **8.4%** | +1.0% | **26.5%** |
 | SARIMA + ETS category rule (earlier forecaster) | 12.1% | 12.1% | +3.1% | 41.0% |
 | SARIMA | 12.6% | 12.6% | +3.6% | 41.6% |
 | Holt-Winters ETS | 12.2% | 12.2% | +2.2% | 45.2% |
@@ -108,7 +108,8 @@ spikes, which no forecaster can know in advance.
 
 "Excess stock" is the stock held above true lead-time demand, as a percentage of
 demand, when each model's order-up-to level is set to reach 95% service. Lower is
-better. It turns forecast error into the quantity that costs money.
+better. It turns forecast error into the quantity that costs money. The excess-stock
+column was measured before fast level-change detection was added.
 
 How to read this:
 
@@ -116,7 +117,7 @@ How to read this:
   accounts for essentially all of the squared error over a lead time. Day-to-day
   randomness is about 3% of it. The oracle, which knows the true underlying
   demand but not when shocks arrive, still has 7.7% lead-time error. The GLM is
-  within about one point of that (8.5%), so better point forecasts have little
+  within about one point of that (8.4%), so better point forecasts have little
   left to give.
 - **The older SARIMA/ETS rule needs about 50% more excess stock** than the GLM to
   reach the same service, and the original forecaster about 63% more. Both
@@ -131,14 +132,15 @@ How to read this:
   best in every therapeutic category.
 
 **Stability.** Across the 25 origins the error against forecastable demand
-averages 4.6% with a standard deviation of 2.1 points (range 2.4% to 9.7%).
+averages 4.5% with a standard deviation of 1.9 points (range 2.7% to 9.0%).
 Most of the spread is early in the year: the four origins in January and
-February average 8.6%, and the remaining 21 origins average 3.8%. The main driver
+February average 8.0%, and the remaining 21 origins average 3.8%. The main driver
 is history length. Cutting the training window to 365 days raises error from 3.8%
 to 5.9%, and to 300 days to 12.0%. Four long demand-drop episodes add a second
-weakness: for about a month after a 45% to 70% cut, forecasts run far too high.
-Those four site-medicine pairs are 5% of forecasts and have 25.0% error, against
-4.2% for the rest.
+weakness: after a 45% to 70% cut, forecasts run far too high until the model
+notices. Fast level-change detection (below) shortens that to about a week. Those
+four site-medicine pairs are 5% of forecasts and have 19.8% error (25.0% before
+fast detection), against 4.2% for the rest.
 
 **Calibration.** With dispersion fitted on 2024 origins and scored against
 observed demand, the 95% quantile covered 97.0% of lead-time demand. Fitted on
@@ -175,7 +177,10 @@ from residuals and given zero weight, so one bad winter does not become the
 seasonal pattern. Longer, persistent changes (a formulary change, a ward
 closing) are found by change-point detection and modelled as steps. The final
 forecast is the model mean times a shrunk ratio of recent observed to fitted
-demand, which corrects the level without chasing noise.
+demand, which corrects the level without chasing noise. A fast test over the last
+7 to 42 days picks up drops, and recoveries after drops, within about a week
+instead of one to two months. It deliberately ignores other rises, which at their
+onset look the same as outbreaks.
 
 **3. Uncertainty.** Demand over a window is modelled as negative binomial with
 variance `F + c F^2`, where `F` is the forecast total. The first term is
@@ -323,9 +328,10 @@ These matter for how far the results can be trusted.
   and in volatile months (a nominal 95% delivered about 92%), because outbreak
   shocks have heavier tails than the distribution assumes. Central quantiles are
   also off.
-- **Demand drops and short history.** After a 45% to 70% sustained cut, forecasts
-  run too high for about a month, and series with under a year of history have
-  roughly 30% to 100% more error. Both are measured in
+- **New persistent rises and short history.** A sudden rise that is not a recovery
+  from a drop takes about a month to notice, because early on it cannot be told
+  from an outbreak. Series with under a year of history have roughly 30% to 100%
+  more error. Both are measured in
   [`docs/model-assessment.md`](docs/model-assessment.md).
 - **Sparse medicines.** Low-volume series (about 14 units a day) have 7.9% error
   against 3.4% for the highest-volume quartile. An intermittent-demand method
@@ -353,8 +359,10 @@ size of each effect):
 2. ~~Partial pooling by therapeutic category.~~ **Done** (`pooling_strength` in
    `config.py`, on by default). Measured: -2.8% excess stock, and -11% to -18% error
    for series with under a year of history. Set it to 0 to switch it off.
-3. **Faster detection of demand drops and recoveries.** Measured ceiling: about
-   9% less error, and a larger effect on projected waste.
+3. ~~Faster detection of demand drops and recoveries.~~ **Done**
+   (`tail_z` in `config.py`, on by default). Backtest error 4.6% to 4.5%, error on
+   the four drop-episode pairs 25.0% to 19.8%, and 38% fewer stock-out days in the
+   simulation. Still open: a new persistent rise takes about a month to notice.
 4. **Outside outbreak signals**, which are the only route to beating the
    oracle's lead-time error. Needs data this repository does not have.
 

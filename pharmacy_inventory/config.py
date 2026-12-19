@@ -40,6 +40,16 @@ FORECAST_PARAMS = dict(
     shift_penalty=3.0,        # BIC-style penalty multiplier (x dispersion x log n)
     shift_min_change=0.2,     # ignore shifts smaller than ~22% (|log ratio| < 0.2)
     pooling_strength=5000.0,  # shrinkage of trend/weekday/seasonal terms towards the category's (0 = off)
+    tail_z=3.5,               # fast level-change test: z threshold on the window's likelihood ratio (0 = off)
+    tail_min_days=7,          # shortest window tested
+    tail_max_days=42,         # longest window tested
+    tail_min_days_up=999,     # shortest window accepted for a RISE; 999 = rises only count as recoveries after a drop
+    tail_rebound_fast=True,   # accept a rise early if it recovers part of a detected drop
+    tail_step=7,              # window lengths tested: 7, 14, 21, ...
+    tail_baseline_days=56,    # baseline the window is compared with
+    tail_min_change=0.2,      # ignore changes smaller than this (|log ratio|)
+    tail_phi=1.5,             # over-dispersion factor applied to the likelihood ratio
+    tail_use_surge_days=True, # let flagged outbreak days count in the tail test
 )
 
 # ---------------------------------------------------------------------------

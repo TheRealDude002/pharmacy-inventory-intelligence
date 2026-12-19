@@ -36,7 +36,8 @@ Analysis scripts and raw outputs: [`experiments/`](../experiments) and
 | Original rule (legacy forecaster, legacy ordering) | 98.05% | 2.80% | 607 | 75 of 78 | $69,913 | $25,897 | $10,059 |
 | New forecaster, original ordering rule | 98.54% | 1.89% | 409 | 70 of 78 | $69,803 | $14,045 | $6,136 |
 | Original forecaster, new ordering policy | 99.52% | 0.71% | 155 | 28 of 78 | $77,598 | $13,903 | $1,869 |
-| **New system** (GLM forecaster + order-up-to policy, 95%) | 99.70% | 0.48% | 105 | 18 of 78 | $76,941 | $8,116 | $1,062 |
+| **New system** (GLM forecaster + order-up-to policy, 95%), before fast level-change detection | 99.70% | 0.48% | 105 | 18 of 78 | $76,941 | $8,116 | $1,062 |
+| **New system with fast level-change detection** | 99.80% | 0.30% | 65 | 18 of 78 | $77,203 | $3,444 | $729 |
 | New system, 90% target | 99.60% | 0.65% | 140 | 35 of 78 | $73,871 | $9,090 | $2,057 |
 | New system, 99% target | 99.81% | 0.33% | 72 | 3 of 78 | $82,999 | $5,874 | $680 |
 | New system without expiry awareness | 99.54% | 0.65% | 140 | 19 of 78 | $76,772 | $9,726 | $2,672 |
@@ -56,7 +57,8 @@ Differences from the original rule, with a 95% interval from a bootstrap over th
 | --- | ---: | ---: | ---: |
 | New forecaster, original ordering rule | +0.49 [+0.23, +0.78] | -0.91 [-1.31, -0.56] | -110 [-899, +787] |
 | Original forecaster, new ordering policy | +1.47 [+1.08, +1.89] | -2.08 [-2.49, -1.69] | +7,685 [+5,142, +10,428] |
-| **New system** (GLM forecaster + order-up-to policy, 95%) | +1.64 [+1.26, +2.06] | -2.32 [-2.75, -1.89] | +7,028 [+4,598, +9,699] |
+| **New system** (GLM forecaster + order-up-to policy, 95%), before fast level-change detection | +1.64 [+1.26, +2.06] | -2.32 [-2.75, -1.89] | +7,028 [+4,598, +9,699] |
+| **New system with fast level-change detection** | +1.75 [+1.31, +2.27] | -2.50 [-3.11, -1.98] | +7,290 [+4,656, +10,323] |
 | New system, 90% target | +1.54 [+1.17, +1.96] | -2.15 [-2.61, -1.72] | +3,958 [+2,568, +5,564] |
 | New system, 99% target | +1.75 [+1.34, +2.21] | -2.47 [-2.95, -2.02] | +13,087 [+8,542, +18,005] |
 | New system without expiry awareness | +1.49 [+1.15, +1.87] | -2.15 [-2.55, -1.78] | +6,859 [+4,508, +9,478] |
@@ -117,6 +119,28 @@ Differences from the original rule, with a 95% interval from a bootstrap over th
    pair's demand level (a drop beginning or ending), which covers 1% of days.
    That is the weakness the backtest found in the first month after a demand
    drop, now measured as lost sales. It is the top target for improvement.
+
+## Fast level-change detection
+
+The simulation pointed to demand level changes as the main remaining cause of
+stock-outs, so the forecaster gained a fast test for them (see
+[`methodology.md`](methodology.md)). Run as an extra arm (`glm_fast_new`):
+
+- Stock-out days fall from 105 to 65 (38% fewer). With the true structural demand
+  the same policy has 21, so the change closes about half of the gap.
+- Lost-sales value falls from $8,116 to $3,444, mostly the insulin pair
+  ($7,054 to $2,715).
+- Average stock rises by $262 (0.3%).
+- Against the system without it, the paired intervals touch zero: fill rate
+  +0.11 points (0.00 to +0.29), stock-out days -0.18 points (-0.42 to 0.00),
+  stock +$262 (-$12 to +$798). The gain comes from three real recovery episodes,
+  so the simulation alone is suggestive. The backtest and the controlled bench
+  ([`model-assessment.md`](model-assessment.md), section 4.2) have far more
+  episodes and agree.
+
+The other rows of this document use the forecaster as it was before this change.
+`ARMS["glm"]` stays pinned to that configuration so the stored results remain
+reproducible.
 
 ## What it does not show
 

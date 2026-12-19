@@ -27,6 +27,16 @@ stock it:
   is borrowed. ``pooling_strength = 0`` switches this off.
 * The forecast is the GLM mean times a shrunk recent level ratio
   (observed / fitted over the last 42 clean days of the current segment).
+* Fast level-change detection: the weekly shift detector needs four weeks in the
+  new regime, so the level ratio also runs a tail test. For windows of 7 to 42
+  days ending at the origin, a Poisson likelihood-ratio test compares the window's
+  observed/fitted ratio with the ratio over the preceding baseline (outbreak days
+  excluded). If the best window is significant and the change is large enough, the
+  level ratio is taken over that window alone, so a drop is reflected within about
+  a week instead of one to two months. A rise is accepted early only as a recovery
+  after a detected drop: an outbreak looks identical to any other rise at its onset,
+  and chasing outbreaks was measured to raise error from 4.6% to over 6%. Other
+  rises wait for the weekly detector. ``tail_z = 0`` switches the test off.
 
 All coefficients are fitted by ridge-penalised IRLS in NumPy; fitting all 27
 medicines takes about two seconds.
@@ -299,8 +309,68 @@ class DemandForecaster:
     def glm_mean(self, fit: MedicineFit, loc, dates):
         return np.exp(self._design_for(fit, loc, dates) @ fit.beta)
 
+    def _last_drop_size(self, fit: MedicineFit, loc):
+        """|log change| of the location's most recent level shift if it was a drop, else 0.
+
+        A rise after a drop is probably a recovery to the earlier level, which (unlike an
+        outbreak) is a persistent change worth acting on early."""
+        j = 0
+        for l in fit.locations:
+            n = len(fit.shifts[l])
+            if l == loc:
+                if n == 0:
+                    return 0.0
+                g = float(fit.beta[fit.n_base + j + n - 1])
+                return -g if g < -0.2 else 0.0
+            j += n
+        return 0.0
+
+    def _tail_ratio(self, fit: MedicineFit, loc, origin):
+        """Level ratio over the most recent window if it differs significantly from the
+        baseline before it, else None (see module docstring)."""
+        p = self.p
+        m = fit.train_locs == loc
+        dts, yv = fit.train_dates[m], fit.train_y[m]
+        ok = np.ones(len(dts), bool) if p["tail_use_surge_days"] else ~fit.surge[m]
+        seg0 = config.EPOCH + pd.Timedelta(days=7 * fit.shifts[loc][-1]) if fit.shifts.get(loc) else None
+        lo = origin - pd.Timedelta(days=p["tail_max_days"] + p["tail_baseline_days"])
+        if seg0 is not None:
+            lo = max(lo, seg0)
+        sel = ok & (dts >= lo.to_datetime64())
+        if sel.sum() < p["tail_min_days"] + 14:
+            return None
+        d, y = dts[sel], yv[sel]
+        clean = ~fit.surge[m][sel]       # the baseline excludes outbreak days, so the end of an outbreak is not a "drop"
+        f = self.glm_mean(fit, loc, d)
+        age = (origin.to_datetime64() - d) / np.timedelta64(1, "D")      # 0 = the origin day
+        rebound = self._last_drop_size(fit, loc) if p["tail_rebound_fast"] else 0.0
+        best = None
+        for k in range(p["tail_min_days"], p["tail_max_days"] + 1, p["tail_step"]):
+            w = age < k
+            b = (age >= k) & (age < k + p["tail_baseline_days"]) & clean
+            if w.sum() < max(4, k // 2) or b.sum() < 14:
+                continue
+            Y, F, Yb, Fb = y[w].sum(), f[w].sum(), y[b].sum(), f[b].sum()
+            if Y <= 0 or Yb <= 0 or F <= 0 or Fb <= 0:
+                continue
+            rho, rb = Y / F, Yb / Fb
+            llr = 2 * (Y * np.log(rho / rb) - (rho - rb) * F) / p["tail_phi"]
+            if rho > rb and k < p["tail_min_days_up"] and not (rebound and np.log(rho / rb) >= 0.5 * rebound):
+                continue            # a rise must last longer to be believed, unless it is a recovery
+            if llr >= p["tail_z"] ** 2 and abs(np.log(rho / rb)) >= p["tail_min_change"]:
+                if best is None or llr > best[0]:
+                    best = (llr, Y, F)
+        if best is None:
+            return None
+        kk = p["level_prior_units"]
+        return float((best[1] + kk) / (best[2] + kk))
+
     def level_ratio(self, fit: MedicineFit, loc, origin):
         """Shrunk observed/fitted ratio over the recent clean window of the current segment."""
+        if self.p["tail_z"] > 0:
+            r = self._tail_ratio(fit, loc, origin)
+            if r is not None:
+                return r
         m = fit.train_locs == loc
         dts = fit.train_dates[m]
         yv = fit.train_y[m]

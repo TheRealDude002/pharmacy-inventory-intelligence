@@ -4,6 +4,11 @@ flat28_new,stockout,-2.43,-2.99,-1.93
 flat28_new,waste,57.07,0.0,171.21
 flat28_new,lost,-21094.71,-49009.27,-5967.49
 flat28_new,inventory,8069.63,5145.15,11356.31
+glm_fast_new,fill,1.75,1.31,2.27
+glm_fast_new,stockout,-2.5,-3.11,-1.98
+glm_fast_new,waste,0.0,0.0,0.0
+glm_fast_new,lost,-22453.59,-52224.75,-6279.49
+glm_fast_new,inventory,7289.93,4656.33,10323.32
 glm_legacy_rule,fill,0.49,0.23,0.78
 glm_legacy_rule,stockout,-0.91,-1.31,-0.56
 glm_legacy_rule,waste,0.0,0.0,0.0

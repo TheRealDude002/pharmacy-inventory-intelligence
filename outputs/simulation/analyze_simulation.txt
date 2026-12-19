@@ -2,6 +2,7 @@
                     fill  stockout     waste     lost  inventory  orders  pairs  stockout_days  pairs_ever_out  lost_excl_top_pair  cost_lost1x  cost_lost5x
 arm                                                                                                                                                         
 flat28_new          99.8       0.4  121046.1   4802.5    77982.4    6772     78             81              19              1190.2     137727.6     156937.8
+glm_fast_new        99.8       0.3  120989.0   3443.7    77202.7    6949     78             65              18               729.1     136192.9     149967.5
 glm_legacy_rule     98.5       1.9  120989.0  14044.9    69802.6    6890     78            409              70              6136.2     145666.9     201846.6
 glm_new             99.7       0.5  120989.0   8116.1    76940.5    6937     78            105              18              1062.4     140825.4     173289.7
 glm_new_90          99.6       0.6  120989.0   9089.7    73870.8    6934     78            140              35              2057.4     141331.4     177690.3
@@ -16,6 +17,7 @@ Difference vs legacy (arm minus legacy; fill and stockout in points, others in U
 metric             fill  inventory     lost  stockout  waste
 arm                                                         
 flat28_new          1.7     8069.6 -21094.7      -2.4   57.1
+glm_fast_new        1.8     7289.9 -22453.6      -2.5    0.0
 glm_legacy_rule     0.5     -110.2 -11852.3      -0.9    0.0
 glm_new             1.6     7027.8 -17781.2      -2.3    0.0
 glm_new_90          1.5     3958.0 -16807.5      -2.2    0.0
@@ -31,6 +33,11 @@ flat28_new           stockout         -2.4  [      -3.0,       -1.9]
 flat28_new           waste            57.1  [       0.0,      171.2]
 flat28_new           lost         -21094.7  [  -49009.3,    -5967.5]
 flat28_new           inventory      8069.6  [    5145.2,    11356.3]
+glm_fast_new         fill              1.8  [       1.3,        2.3]
+glm_fast_new         stockout         -2.5  [      -3.1,       -2.0]
+glm_fast_new         waste             0.0  [       0.0,        0.0]
+glm_fast_new         lost         -22453.6  [  -52224.7,    -6279.5]
+glm_fast_new         inventory      7289.9  [    4656.3,    10323.3]
 glm_legacy_rule      fill              0.5  [       0.2,        0.8]
 glm_legacy_rule      stockout         -0.9  [      -1.3,       -0.6]
 glm_legacy_rule      waste             0.0  [       0.0,        0.0]

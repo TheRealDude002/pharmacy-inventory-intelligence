@@ -23,7 +23,8 @@ before using any figure outside this repository.
   across sites, and down-weighting outbreaks each roughly double the error when
   removed.
 - **The model is weakest in three places:** the first month or two after demand
-  drops sharply (forecasts run 80% to 270% too high), series with under a year of
+  drops sharply (forecasts run far too high until the model notices; fast
+  detection, section 4.2, cut that to about a week), series with under a year of
   history, and the tails of its uncertainty.
 - **In stock terms** the original forecaster needs about 63% more safety stock than
   the GLM to reach the same 95% service, and the SARIMA/ETS rule needs about 50%
@@ -42,7 +43,7 @@ before using any figure outside this repository.
 | Weekday and annual seasonal shape, shared across a medicine's sites | Strong. Error does not vary by weekday (4.5% to 4.7%) |
 | Robustness to stock-outs, missing records and outbreaks | Strong. This is what separates it from the alternatives (section 5) |
 | Demand quantiles for ordering | Adequate. Delivers about 94% service at a nominal 95%, but the tails are too thin at higher targets |
-| Recognition of sustained level changes | Slow. About a month to notice a demand drop |
+| Recognition of sustained level changes | Drops and recoveries after drops: about a week. Other rises: about a month |
 
 It does not provide: a forecast for series with under 90 days of history, a
 forecast of when an outbreak will start, any substitution between medicines, or a
@@ -102,12 +103,38 @@ indicative only):
 | 61 to 120 days after | 0% |
 | 120+ days after (includes recovery) | -11% |
 
-Two causes. A drop cannot be anticipated, so the first forecasts after it are
-wrong whatever the method. After that, the level-shift detector needs at least
-four weeks of data in the new regime (`shift_min_weeks`), and the level
-correction uses a 42-day window, so recognition takes four to eight weeks. When
-demand recovers, the model lags in the other direction. This is the main source of
-over-ordering and therefore of waste.
+The table above is from before the fast level-change test. Two causes. A drop
+cannot be anticipated, so the first forecasts after it are wrong whatever the
+method. After that, the weekly level-shift detector needs about four weeks in the
+new regime and the level correction uses a 42-day window, so recognition took four
+to eight weeks. When demand recovered, the model lagged in the other direction,
+which is where the simulation's stock-outs came from.
+
+**Fix: fast level-change test** (`tail_z`, see [`methodology.md`](methodology.md)).
+It compares the last 7 to 42 days with the baseline before them and, if the change
+is significant, takes the level from that window alone. Drops are accepted from 7
+days. Rises are accepted early only as recoveries after a drop, because outbreaks
+look identical at onset. **Measured:**
+
+| Test | Before | After |
+| --- | ---: | ---: |
+| Backtest error, all origins | 4.56% | 4.47% |
+| Backtest error, holdout | 3.38% | 3.19% |
+| The four drop-episode pairs | 24.95% | 19.80% |
+| All other pairs | 4.14% | 4.16% |
+| Controlled bench, error 7 days after a drop | 71% | 10% |
+| Controlled bench, error 7 days after a recovery | 56% | 17% |
+| Controlled bench, no-change controls | 2.7% | 2.7% (identical) |
+| Simulation, stock-out days | 105 | 65 |
+
+The bench injects 24 drops, 24 rises, 24 temporary drops that end, and 24
+no-change controls into ordinary series
+([`experiments/level_change_bench.py`](../experiments/level_change_bench.py)).
+The naive version, accepting every rise quickly, was measured and rejected: it
+chased outbreaks and raised backtest error to 10.2%. Even requiring a rise to last
+28 days left error at 6.6%, since the data's outbreaks often last that long. What
+remains unsolved is a new persistent rise that is not a recovery, which still takes
+about a month (bench error about 44% until then).
 
 ### 4.3 Short history
 
@@ -262,7 +289,7 @@ than the current negative-binomial layer, as set out in [4.4](#44-tails-of-the-u
 
 | # | Change | Expected effect | Basis |
 | --- | --- | --- | --- |
-| 1 | Faster, probabilistic detection of demand level changes (drops and recoveries) | Up to -0.4 points of error. In the simulation, 75% of lost sales fall within 45 days of a level change, and with true structural demand stock-out days fall from 105 to 21 | Measured ([`simulation.md`](simulation.md)). The strongest evidence of any item |
+| 1 | ~~Faster detection of demand level changes (drops and recoveries)~~ | Backtest error 4.56% to 4.47%, stock-out days 105 to 65 in the simulation (oracle: 21) | **Done.** Measured, see 4.2. A new persistent rise is still slow |
 | 2 | Partial pooling of seasonal shape within a therapeutic category | -2% error overall, -11% to -18% for series with under a year of history | **Done.** Measured. Most useful for new formulary additions |
 | 3 | Replace the negative-binomial quantile with a regime-aware or conformal layer fitted to true-demand residuals | Delivered service matches the target. Costs about 7 points of stock in volatile months | Measured gap in 4.4. In the simulation the 95% target delivers 99.7% fill, so this matters less than it first looked |
 | 4 | Test waste: simulate short-dated supply and demand collapses | Shows whether the expiry-aware cap earns its place | Not measured: the baseline simulation produced no policy-driven waste |

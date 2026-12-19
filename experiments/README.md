@@ -14,6 +14,11 @@ They are not part of the installed package. Run them from this folder after
 | `analyze_drop_lag.py` | How fast forecasts react to a sustained demand drop | seconds |
 | `analyze_history_length.py` | Re-fits with the training window cut to 365, 300 and 250 days | about 3 min |
 | `analyze_calibration.py` | Negative-binomial quantiles against an empirical ratio calibration | seconds |
+| `level_change_bench.py` | Injects drops, rises, temporary drops and no-change controls into ordinary series and scores forecasts at set points after the change, per detection variant | about 5 min |
+| `run_level_detection.py` | Full 25-origin backtest of the level-change detection variants | about 5 min |
+| `analyze_simulation.py` | Summary and paired bootstrap of the inventory simulation (`python -m pharmacy_inventory.simulate` produces its input); pass an arm name to compare against it | seconds |
+| `analyze_simulation_detail.py`, `analyze_simulation_causes.py` | Where simulated lost sales and waste come from | seconds |
+| `make_evaluation_doc.py` | Rebuilds `docs/evaluation.md` from `outputs/evaluation/*.csv` | seconds |
 
 Order: `run_alternatives.py`, `run_pooling.py`, then the `analyze_*` scripts.
 The SARIMA, ETS and mixed-rule rows come from

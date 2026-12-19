@@ -1,3 +1,4 @@
+import pytest
 import numpy as np
 import pandas as pd
 
@@ -116,3 +117,64 @@ def test_pooling_off_means_the_prior_is_ignored():
     a, _ = off.forecast_medicine(obs, ["A"], dates[-1], horizon, prior=np.ones(15))
     b, _ = off.forecast_medicine(obs, ["A"], dates[-1], horizon, prior=None)
     assert np.allclose(a["A"], b["A"])
+
+
+# --------------------------------------------------------------------------- fast level-change detection
+FAST = dict(tail_z=3.5, tail_min_days_up=999, tail_rebound_fast=True)
+WK = np.array([1.2, 1.1, 1.0, 1.0, 0.9, 0.6, 0.5])
+
+
+def _medicine(seed, level_of_day, n=720):
+    """Location A follows ``level_of_day``; B, C, D are stable siblings that pin the shared shape."""
+    rng = np.random.default_rng(seed)
+    dates = pd.date_range("2024-01-01", periods=n)
+    wk = WK[np.asarray(dates.dayofweek)]
+    frames = []
+    for loc in "ABCD":
+        lv = np.array([level_of_day(i) if loc == "A" else 100.0 for i in range(n)])
+        frames.append(pd.DataFrame({"location_id": loc, "date": dates, "y": rng.poisson(lv * wk).astype(float)}))
+    return pd.concat(frames, ignore_index=True), dates
+
+
+def _forecast_ratio(obs, dates, origin_idx, true_level, **params):
+    """Mean forecast for location A over the next 30 days as a share of the true level."""
+    origin = dates[origin_idx]
+    hz = pd.date_range(origin + pd.Timedelta(days=1), periods=30)
+    hw = WK[np.asarray(hz.dayofweek)]
+    params = {"tail_z": 0.0, **params}                           # default here: fast test off
+    fc, _ = DemandForecaster(pooling_strength=0.0, **params).forecast_medicine(
+        obs[obs["date"] <= origin], list("ABCD"), origin, hz)
+    return float(fc["A"].sum() / (true_level * hw.sum()))
+
+
+def test_fast_test_picks_up_a_drop_within_a_week():
+    # origin 6 days after a 60% drop, before the weekly shift detector has anything to work with
+    obs, dates = _medicine(1, lambda i: 100.0 if i < 650 else 40.0)
+    slow = _forecast_ratio(obs, dates, 655, 40.0)
+    fast = _forecast_ratio(obs, dates, 655, 40.0, **FAST)
+    assert slow > 2.0                                            # the baseline model still forecasts the old level
+    assert fast < 1.4                                            # the fast test has largely corrected it
+
+
+def test_fast_test_does_not_chase_an_outbreak():
+    # a 25-day +80% outbreak that is still running at the origin
+    obs, dates = _medicine(2, lambda i: 100.0 * (1.8 if 680 <= i < 705 else 1.0))
+    off = _forecast_ratio(obs, dates, 704, 100.0)
+    fast = _forecast_ratio(obs, dates, 704, 100.0, **FAST)
+    assert fast == pytest.approx(off, rel=1e-9)                  # rises are not accepted early
+
+
+def test_fast_test_is_inert_when_nothing_changes():
+    obs, dates = _medicine(3, lambda i: 100.0)
+    for idx in (500, 600, 700):
+        assert _forecast_ratio(obs, dates, idx, 100.0, **FAST) == pytest.approx(
+            _forecast_ratio(obs, dates, idx, 100.0), rel=0.02)
+
+
+def test_fast_test_picks_up_a_recovery_after_a_drop():
+    # demand falls by 60% for 150 days, then returns; origin is 12 days after the recovery
+    obs, dates = _medicine(4, lambda i: 40.0 if 400 <= i < 550 else 100.0, n=600)
+    slow = _forecast_ratio(obs, dates, 561, 100.0)
+    fast = _forecast_ratio(obs, dates, 561, 100.0, **FAST)
+    assert slow < 0.7                                            # baseline is still stuck near the low level
+    assert fast > 0.85

@@ -113,6 +113,27 @@ forecast(d) = ratio x model_mean(d)
 over the last `level_window_days = 42` uncensored, non-surge days of the current
 segment. `K` pulls the ratio towards 1 when there is little recent data.
 
+**Fast level-change test.** The weekly shift detector (2.3) needs about four weeks
+of the new regime, so a drop or recovery would otherwise take one to two months to
+reach the forecast. The level ratio therefore first runs a tail test. For windows
+of 7, 14, ..., 42 days ending at the origin, it compares the window's observed to
+fitted ratio `rho` with the ratio `rb` over the 56 days before it (outbreak days
+excluded from the baseline, so the end of an outbreak is not mistaken for a drop):
+
+```
+LLR = 2 (Y ln(rho / rb) - (rho - rb) F) / phi,       Y, F = observed, fitted over the window
+accept the best window if LLR >= tail_z^2 (3.5^2) and |ln(rho / rb)| >= 0.2
+```
+
+If a window is accepted, `ratio` is taken over that window alone. Drops are
+accepted from 7 days. A rise is accepted early only when it recovers at least half
+of the most recent detected drop (`tail_rebound_fast`), because an outbreak looks
+the same as any other rise at onset. Other rises wait for the weekly detector.
+Accepting every rise early was measured: backtest error rose from 4.6% to 10.2%.
+If the weekly detector has already placed a shift just before the true change,
+the baseline inside the segment can be too short for the test, which then falls
+back to the 42-day window. `tail_z = 0` switches the test off.
+
 ### 2.5 Alternatives considered
 
 | Alternative | Strength | Why it was not the main method |

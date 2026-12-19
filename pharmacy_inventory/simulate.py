@@ -55,7 +55,7 @@ HORIZON = 40                # forecast days per refit (30-day horizon plus the r
 
 @dataclass(frozen=True)
 class Arm:
-    forecaster: str         # glm | legacy | weekday56 | flat28 | oracle
+    forecaster: str         # glm | glm_fast | legacy | weekday56 | flat28 | oracle
     policy: str             # new | new_no_expiry | legacy
     service_level: float = config.SERVICE_LEVEL
 
@@ -65,6 +65,7 @@ ARMS = {
     "glm_legacy_rule":   Arm("glm", "legacy"),          # new forecast, old ordering rule
     "legacy_fc_new":     Arm("legacy", "new"),          # old forecast, new ordering rule
     "glm_new":           Arm("glm", "new"),             # the full new system
+    "glm_fast_new":      Arm("glm_fast", "new"),        # full system with fast level-change detection
     "glm_new_90":        Arm("glm", "new", 0.90),
     "glm_new_99":        Arm("glm", "new", 0.99),
     "glm_new_no_expiry": Arm("glm", "new_no_expiry"),   # order-up-to without expiry awareness
@@ -127,7 +128,11 @@ class Combo:
 # Forecast sources, refitted on the simulated history
 # ---------------------------------------------------------------------------
 def _forecast_source(kind, ds, truth):
-    if kind == "glm":
+    if kind == "glm":           # the earlier configuration: no fast level-change test
+        from .forecast import DemandForecaster
+        model = DemandForecaster(tail_z=0.0)
+        return lambda panel, o, hz: B.new_forecaster(ds, panel, model)(o, hz)
+    if kind == "glm_fast":      # current default: fast level-change test (drops, and recoveries after drops)
         return lambda panel, o, hz: B.new_forecaster(ds, panel)(o, hz)
     if kind == "weekday56":
         return lambda panel, o, hz: B.weekday_profile_forecaster(panel)(o, hz)
