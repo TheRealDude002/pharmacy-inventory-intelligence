@@ -17,7 +17,8 @@ from pharmacy_inventory.forecast import DemandForecaster
 
 warnings.filterwarnings("ignore")
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "outputs" / "assessment"
+OUT = config.OUTPUT_DIR / "assessment"
+OUT.mkdir(parents=True, exist_ok=True)
 DROP_PAIRS = {("LOC02", "MED002"), ("LOC03", "MED007"), ("LOC03", "MED003"), ("LOC01", "MED022")}
 VARIANTS = {
     "base":        dict(tail_z=0.0),                               # tail test off (the earlier default)

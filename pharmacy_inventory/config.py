@@ -5,14 +5,17 @@ Every tuned value here was chosen on rolling forecast origins between
 ``outputs/evaluation/``). September-December 2025 was held out and is used
 only to report performance.
 """
+import os
 from pathlib import Path
 
 import pandas as pd
 
 PACKAGE_DIR = Path(__file__).resolve().parent
 ROOT_DIR = PACKAGE_DIR.parent
-DATA_DIR = ROOT_DIR / "data"
-OUTPUT_DIR = ROOT_DIR / "outputs"
+# PHARMACY_DATA_DIR / PHARMACY_OUTPUT_DIR point the code at another dataset (for example one
+# generated with a different seed) without touching the shipped one.
+DATA_DIR = Path(os.environ.get("PHARMACY_DATA_DIR", ROOT_DIR / "data"))
+OUTPUT_DIR = Path(os.environ.get("PHARMACY_OUTPUT_DIR", ROOT_DIR / "outputs"))
 EVALUATION_DIR = OUTPUT_DIR / "evaluation"
 # Generator ground truth (expected and true daily demand). Used ONLY to score
 # models in evaluate.py; never read by the forecaster, the policy or pipeline.

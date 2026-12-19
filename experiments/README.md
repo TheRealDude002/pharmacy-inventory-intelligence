@@ -18,6 +18,7 @@ They are not part of the installed package. Run them from this folder after
 | `run_level_detection.py` | Full 25-origin backtest of the level-change detection variants | about 5 min |
 | `analyze_simulation.py` | Summary and paired bootstrap of the inventory simulation (`python -m pharmacy_inventory.simulate` produces its input); pass an arm name to compare against it | seconds |
 | `analyze_simulation_detail.py`, `analyze_simulation_causes.py` | Where simulated lost sales and waste come from | seconds |
+| `run_seed_check.py` | Generates fresh worlds with other seeds and repeats the backtest and simulation on them, with the fast level-change test off and on (about 15 min and 40 MB per world) | about 30 min |
 | `make_evaluation_doc.py` | Rebuilds `docs/evaluation.md` from `outputs/evaluation/*.csv` | seconds |
 
 Order: `run_alternatives.py`, `run_pooling.py`, then the `analyze_*` scripts.

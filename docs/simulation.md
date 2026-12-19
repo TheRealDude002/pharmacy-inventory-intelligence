@@ -138,6 +138,10 @@ stock-outs, so the forecaster gained a fast test for them (see
   ([`model-assessment.md`](model-assessment.md), section 4.2) have far more
   episodes and agree.
 
+The result was repeated on two other generated worlds (seeds 101 and 202): stock-out
+days fell from 147 to 110 and from 117 to 76, with stock held unchanged. The table is
+in [`model-assessment.md`](model-assessment.md), section 4.2.
+
 The other rows of this document use the forecaster as it was before this change.
 `ARMS["glm"]` stays pinned to that configuration so the stored results remain
 reproducible.

@@ -726,6 +726,9 @@ def main():
                     help="where the three dataset CSVs are written")
     ap.add_argument("--truth-dir", default=str(pkg / "data" / "ground_truth"),
                     help="where truth.json and ground_truth_daily.csv.gz are written")
+    ap.add_argument("--seed", type=int, default=SEED,
+                    help="random seed (default: the seed of the shipped dataset); a different seed gives "
+                         "a different world with the same scenario schedule")
     ap.add_argument("--truth-only", action="store_true",
                     help="regenerate only the ground-truth files (dataset CSVs untouched)")
     args = ap.parse_args()
@@ -735,7 +738,7 @@ def main():
     pd_path = args.data_dir
     os.makedirs(pd_path, exist_ok=True)
 
-    rng = np.random.default_rng(SEED)
+    rng = np.random.default_rng(args.seed)
     med_rows, loc_rows = build_tables(rng)
     med_by_id = {m["med_id"]: m for m in med_rows}
     loc_by_id = {l["loc_id"]: l for l in loc_rows}
@@ -872,7 +875,7 @@ def main():
                 note=s.get("note", ""))
 
     truth = dict(
-        synthetic_label=SYNTHETIC_LABEL, seed=SEED,
+        synthetic_label=SYNTHETIC_LABEL, seed=args.seed,
         granularity="daily", date_range=[str(START), str(END)],
         n_rows_final=int(len(df)), n_rows_before_missingness=int(n_rows_raw),
         n_batches=int(len(bdf)),

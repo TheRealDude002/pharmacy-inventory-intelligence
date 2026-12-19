@@ -1,0 +1,3 @@
+seed,err_base,err_fast,drop_pairs_base,drop_pairs_fast,other_base,other_fast,lt_base,lt_fast,stockout_days_legacy,fill_legacy,inventory_legacy,stockout_days_glm_new,fill_glm_new,inventory_glm_new,stockout_days_glm_fast_new,fill_glm_fast_new,inventory_glm_fast_new,diff_fill,diff_fill_lo,diff_fill_hi,diff_stockout,diff_stockout_lo,diff_stockout_hi,diff_inventory,diff_inventory_lo,diff_inventory_hi
+101,7.08,6.87,33.99,29.38,6.59,6.46,9.1,9.1,661,98.14,87603.91,147,99.59,93040.58,110,99.7,93081.79,0.11,-0.0,0.31,-0.17,-0.43,0.01,41.21,-55.04,204.22
+202,5.88,5.78,30.58,24.61,5.43,5.44,8.6,8.5,584,98.31,72711.37,117,99.69,80212.92,76,99.79,80248.84,0.1,-0.0,0.27,-0.19,-0.45,0.0,35.92,-126.03,231.0

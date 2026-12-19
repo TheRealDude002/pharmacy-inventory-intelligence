@@ -156,6 +156,29 @@ left off. What remains unsolved is a new persistent rise that is not a recovery:
 it takes 6 to 8 weeks to be noticed (bench error about 44% until then), and
 accepting it sooner costs more than it gains on this data.
 
+**Checked on two worlds it was not developed on.** The generator was re-run with two
+other seeds (101 and 202), which changes base volumes, noise and outbreaks while
+keeping the same scenario schedule. Nothing was tuned on them
+([`experiments/run_seed_check.py`](../experiments/run_seed_check.py),
+`outputs/assessment/seed_check.csv`).
+
+| | Original world | Seed 101 | Seed 202 |
+| --- | ---: | ---: | ---: |
+| Backtest error, fast test off to on | 4.56% to 4.47% | 7.08% to 6.87% | 5.88% to 5.78% |
+| Drop-episode pairs, off to on | 24.95% to 19.80% | 33.99% to 29.38% | 30.58% to 24.61% |
+| Other pairs, off to on | 4.14% to 4.16% | 6.59% to 6.46% | 5.43% to 5.44% |
+| Stock-out days in the simulation, off to on | 105 to 65 | 147 to 110 | 117 to 76 |
+| Stock-out days under the original rule | 607 | 661 | 584 |
+| Change in average stock held | +$262 | +$41 | +$36 |
+
+The same pattern appears in all three: the drop-episode pairs improve by 14% to 21%,
+other pairs are unchanged, stock-out days fall by 25% to 38% (32% pooled, 369 to 251),
+and stock held does not move. In each world the paired interval on stock-out days
+touches zero (for example -0.43 to +0.01 percentage points for seed 101), so no single
+world proves it, but the three agree in direction and size. The other worlds are harder
+overall (backtest error 5.9% to 7.1%), and the original rule needs about four to six
+times as many stock-out days as the new system in every one.
+
 ### 4.3 Short history
 
 Training on less data costs accuracy quickly (**measured**, origins March to
