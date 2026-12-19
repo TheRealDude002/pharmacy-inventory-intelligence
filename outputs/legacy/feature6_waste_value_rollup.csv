@@ -1,0 +1,15 @@
+scope,dimension,dimension_value,batches,units,value_usd
+realized_waste (already expired_unused),total,ALL,134,193433,196902.05
+realized_waste (already expired_unused),location,LOC01,36,24792,113684.48
+realized_waste (already expired_unused),location,LOC02,69,107384,60344.33
+realized_waste (already expired_unused),location,LOC03,29,61257,22873.24
+realized_waste (already expired_unused),therapeutic_category,Analgesics,31,86532,5222.18
+realized_waste (already expired_unused),therapeutic_category,Antibiotics,58,67893,47716.43
+realized_waste (already expired_unused),therapeutic_category,Diabetes,27,27870,98859.62
+realized_waste (already expired_unused),therapeutic_category,Respiratory,18,11138,45103.82
+at_risk (0-day/Critical + 30-day/Act Now tiers),total,ALL,6,19480,2320.59
+at_risk (0-day/Critical + 30-day/Act Now tiers),location,LOC01,2,2503,370.1
+at_risk (0-day/Critical + 30-day/Act Now tiers),location,LOC02,2,6262,1386.82
+at_risk (0-day/Critical + 30-day/Act Now tiers),location,LOC03,2,10715,563.67
+at_risk (0-day/Critical + 30-day/Act Now tiers),therapeutic_category,Analgesics,2,9807,296.32
+at_risk (0-day/Critical + 30-day/Act Now tiers),therapeutic_category,Antibiotics,4,9673,2024.27

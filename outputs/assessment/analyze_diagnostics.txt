@@ -1,0 +1,69 @@
+== by horizon day (WAPE vs structural / bias)
+h     (0, 3]  (3, 7]  (7, 14]  (14, 21]  (21, 30]
+WAPE    4.08    4.26     4.46      4.74      4.87
+bias    0.83    0.94     0.91      0.92      0.83
+
+== by weekday of target
+date     0     1     2     3     4     5     6
+WAPE  4.54  4.51  4.63  4.69  4.49  4.64  4.65
+bias  0.43  0.98  1.13  0.70  0.97  0.87  1.39
+
+== by regime on the target day (error vs TRUE demand; bias = (f-true)/true)
+              share_days  WAPE_true  bias_true  WAPE_struct
+regime                                                     
+clean               88.2       11.0        0.3          4.1
+demand drop          3.3       48.0       26.7         33.8
+demand spike         0.2       57.1      -57.1          9.1
+outbreak             8.3       29.7      -28.5          7.8
+
+== squared-error decomposition, 30-day window: total = noise + shock + model (shares of total SSE)
+{'total_rmse_pct_of_mean': np.float64(16.9), 'noise': np.float64(2.0), 'shock(outbreak+spike)': np.float64(101.9), 'model error': np.float64(20.4), 'cross terms': np.float64(-24.3)}
+
+== squared-error decomposition, lead-time window: total = noise + shock + model (shares of total SSE)
+{'total_rmse_pct_of_mean': np.float64(20.9), 'noise': np.float64(3.3), 'shock(outbreak+spike)': np.float64(101.8), 'model error': np.float64(13.9), 'cross terms': np.float64(-19.0)}
+
+== by volume quartile
+             mean_units_day  WAPE  bias
+vol                                    
+25-50%                35.05  7.19  1.48
+50-75%                63.06  4.37  1.02
+highest 25%          112.05  3.42  0.47
+lowest 25%            14.25  7.85  1.89
+
+== by history length at origin
+            n_combo_origins  WAPE  bias
+hlen                                   
+(0, 180]               31.0  6.96  3.01
+(180, 365]            382.0  6.13  2.59
+(365, 550]            973.0  4.99  0.92
+(550, 800]            605.0  3.03 -0.16
+
+== by category
+                WAPE  bias
+cat                       
+Analgesics      3.22 -0.02
+Antibiotics     6.93  2.09
+Cardiovascular  3.01  0.55
+Diabetes        4.75  0.01
+Respiratory     8.77  3.33
+
+== by site
+             WAPE  bias
+location_id            
+LOC01        4.11  0.70
+LOC02        4.76  1.06
+LOC03        4.98  0.94
+
+== worst combos and the scenarios touching them
+LOC02 MED002 27.8 0.7 [('W3b', 'demand_drop', '2025-02-01', '2025-07-31', '')]
+LOC03 MED003 26.3 -1.9 [('W8a', 'demand_drop', '2025-04-01', '2025-09-30', '')]
+LOC01 MED022 18.7 -12.2 [('W12b', 'demand_drop', '2024-09-01', '2025-07-31', '')]
+LOC03 MED007 14.4 10.7 [('W4b', 'demand_drop', '2025-01-01', '2025-12-31', '')]
+LOC03 MED027 11.3 9.2 []
+LOC01 MED024 10.0 2.0 []
+LOC02 MED024 9.9 4.7 []
+
+== by target month
+date  2025-01  2025-02  2025-03  2025-04  2025-05  2025-06  2025-07  2025-08  2025-09  2025-10  2025-11  2025-12
+WAPE      6.4     10.1      6.7      5.7      3.8      3.3      3.0      3.8      3.3      3.8      3.0      2.8
+bias      3.9      8.9      3.7     -2.7      0.6      0.5     -1.9     -0.2      0.0     -2.0     -0.6      1.4

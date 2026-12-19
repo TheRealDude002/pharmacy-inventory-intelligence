@@ -1,0 +1,14 @@
+demand_drop scenarios: [('W3b', 'LOC02', 'MED002', '2025-02-01', '2025-07-31'), ('W4b', 'LOC03', 'MED007', '2025-01-01', '2025-12-31'), ('W8a', 'LOC03', 'MED003', '2025-04-01', '2025-09-30'), ('W12b', 'LOC01', 'MED022', '2024-09-01', '2025-07-31')]
+
+mean forecast bias (f vs structural, next 30 days) by origin position relative to the drop start
+bucket  before (>30d)  <=30d before  0-14d after  15-30d after  31-60d after  61-120d after  120d+ after
+mean              7.2          79.8        141.5          28.0          20.7            0.1        -11.4
+count             4.0           5.0          3.0           4.0           7.0           12.0         60.0
+
+by scenario
+bucket  before (>30d)  <=30d before  0-14d after  15-30d after  31-60d after  61-120d after  120d+ after
+id                                                                                                      
+W12b              NaN           NaN          NaN           NaN           NaN            NaN         -7.0
+W3b               NaN          51.0        270.0          20.0          -7.0           -3.0        -20.0
+W4b               NaN           NaN         68.0          66.0          45.0            3.0         -2.0
+W8a               7.0          99.0         87.0           7.0          11.0           -0.0        -25.0

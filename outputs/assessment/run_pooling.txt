@@ -1,0 +1,9 @@
+hier lam=   1000  100s WAPE_s=4.54 bias=+0.90 LT=8.54 M=6.73
+hier lam=   5000   93s WAPE_s=4.56 bias=+0.94 LT=8.47 M=6.63
+hier lam=  20000   96s WAPE_s=4.49 bias=+0.85 LT=8.41 M=6.54
+STRESS window 365  plain glm : WAPE_s=5.86 LT=7.03
+STRESS window 365  hier   5000: WAPE_s=5.23 LT=6.53
+STRESS window 365  hier  20000: WAPE_s=5.28 LT=6.50
+STRESS window 300  plain glm : WAPE_s=11.96 LT=9.29
+STRESS window 300  hier   5000: WAPE_s=9.86 LT=7.93
+STRESS window 300  hier  20000: WAPE_s=9.85 LT=7.89

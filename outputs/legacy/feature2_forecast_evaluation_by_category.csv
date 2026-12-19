@@ -1,0 +1,7 @@
+therapeutic_category,n_combos,pooled_MAE_units_per_day,pooled_MAPE_pct,baseline_flat28_pooled_MAE,mean_of_combo_MAPEs_pct,worst_combo_MAPE_pct,worst_combo,test_units_total
+Analgesics,15,22.6,22.1,29.04,22.2,35.4,LOC02/MED013,37113
+Antibiotics,24,15.33,26.6,21.44,26.6,50.0,LOC01/MED007,39300
+Cardiovascular,18,12.41,15.2,10.57,15.2,25.7,LOC02/MED015,44773
+Diabetes,12,10.63,21.9,8.78,22.0,41.0,LOC03/MED020,17799
+Respiratory,12,7.69,28.2,8.89,28.3,39.5,LOC02/MED025,9738
+ALL CATEGORIES,81,14.2,22.7,16.7,22.8,50.0,LOC01/MED007,148723

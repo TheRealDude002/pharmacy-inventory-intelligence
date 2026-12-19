@@ -1,0 +1,5 @@
+(origins 2025-03-02 .. 2025-12-01, training data limited to the most recent N days)
+train window None : WAPE_struct=3.76 bias=-0.35 LT_err=6.06 n=1679
+train window 365  : WAPE_struct=5.86 bias=-0.26 LT_err=7.03 n=1679
+train window 300  : WAPE_struct=11.96 bias=-0.51 LT_err=9.29 n=1679
+train window 250  : WAPE_struct=15.31 bias=+0.86 LT_err=9.78 n=1679

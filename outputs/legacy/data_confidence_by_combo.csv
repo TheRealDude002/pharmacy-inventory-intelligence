@@ -1,0 +1,82 @@
+location_id,medicine_id,location_name,medicine_name,therapeutic_category,first_recorded_date,history_days_available,data_confidence
+LOC01,MED001,City General Hospital,Amoxicillin 500 mg capsule,Antibiotics,2024-01-01,730,High confidence
+LOC01,MED002,City General Hospital,Azithromycin 250 mg tablet,Antibiotics,2024-01-01,730,High confidence
+LOC01,MED003,City General Hospital,Cephalexin 500 mg capsule,Antibiotics,2024-01-01,730,High confidence
+LOC01,MED004,City General Hospital,Ciprofloxacin 500 mg tablet,Antibiotics,2024-01-01,730,High confidence
+LOC01,MED005,City General Hospital,Doxycycline 100 mg capsule,Antibiotics,2024-01-01,730,High confidence
+LOC01,MED006,City General Hospital,Co-amoxiclav 625 mg tablet,Antibiotics,2024-01-01,730,High confidence
+LOC01,MED007,City General Hospital,Vancomycin 500 mg vial,Antibiotics,2024-04-01,639,High confidence
+LOC01,MED008,City General Hospital,Ceftriaxone 1 g vial,Antibiotics,2024-01-01,730,High confidence
+LOC01,MED009,City General Hospital,Paracetamol 500 mg tablet,Analgesics,2024-01-01,730,High confidence
+LOC01,MED010,City General Hospital,Ibuprofen 400 mg tablet,Analgesics,2024-01-01,730,High confidence
+LOC01,MED011,City General Hospital,Diclofenac 50 mg tablet,Analgesics,2024-01-01,730,High confidence
+LOC01,MED012,City General Hospital,Tramadol 50 mg capsule,Analgesics,2024-01-01,730,High confidence
+LOC01,MED013,City General Hospital,Morphine sulfate 10 mg ampoule,Analgesics,2024-01-01,730,High confidence
+LOC01,MED014,City General Hospital,Amlodipine 5 mg tablet,Cardiovascular,2024-01-01,730,High confidence
+LOC01,MED015,City General Hospital,Atorvastatin 20 mg tablet,Cardiovascular,2024-01-01,730,High confidence
+LOC01,MED016,City General Hospital,Losartan 50 mg tablet,Cardiovascular,2024-01-01,730,High confidence
+LOC01,MED017,City General Hospital,Metoprolol 50 mg tablet,Cardiovascular,2024-01-01,730,High confidence
+LOC01,MED018,City General Hospital,Furosemide 40 mg tablet,Cardiovascular,2024-01-01,730,High confidence
+LOC01,MED019,City General Hospital,Aspirin 75 mg tablet,Cardiovascular,2024-01-01,730,High confidence
+LOC01,MED020,City General Hospital,Metformin 500 mg tablet,Diabetes,2024-01-01,730,High confidence
+LOC01,MED021,City General Hospital,Gliclazide 80 mg tablet,Diabetes,2024-01-01,730,High confidence
+LOC01,MED022,City General Hospital,Insulin glargine 100 IU/mL pen,Diabetes,2024-01-01,730,High confidence
+LOC01,MED023,City General Hospital,Insulin regular 100 IU/mL vial,Diabetes,2024-01-01,730,High confidence
+LOC01,MED024,City General Hospital,Salbutamol inhaler 100 mcg,Respiratory,2024-01-01,730,High confidence
+LOC01,MED025,City General Hospital,Beclometasone inhaler 100 mcg,Respiratory,2024-10-01,456,High confidence
+LOC01,MED026,City General Hospital,Prednisolone 5 mg tablet,Respiratory,2024-01-01,730,High confidence
+LOC01,MED027,City General Hospital,Montelukast 10 mg tablet,Respiratory,2024-01-01,730,High confidence
+LOC02,MED001,Riverside District Hospital,Amoxicillin 500 mg capsule,Antibiotics,2024-01-01,730,High confidence
+LOC02,MED002,Riverside District Hospital,Azithromycin 250 mg tablet,Antibiotics,2024-01-01,730,High confidence
+LOC02,MED003,Riverside District Hospital,Cephalexin 500 mg capsule,Antibiotics,2024-01-01,730,High confidence
+LOC02,MED004,Riverside District Hospital,Ciprofloxacin 500 mg tablet,Antibiotics,2024-01-01,730,High confidence
+LOC02,MED005,Riverside District Hospital,Doxycycline 100 mg capsule,Antibiotics,2024-01-01,730,High confidence
+LOC02,MED006,Riverside District Hospital,Co-amoxiclav 625 mg tablet,Antibiotics,2024-01-01,730,High confidence
+LOC02,MED007,Riverside District Hospital,Vancomycin 500 mg vial,Antibiotics,2024-01-01,730,High confidence
+LOC02,MED008,Riverside District Hospital,Ceftriaxone 1 g vial,Antibiotics,2024-01-01,730,High confidence
+LOC02,MED009,Riverside District Hospital,Paracetamol 500 mg tablet,Analgesics,2024-01-01,730,High confidence
+LOC02,MED010,Riverside District Hospital,Ibuprofen 400 mg tablet,Analgesics,2024-01-01,730,High confidence
+LOC02,MED011,Riverside District Hospital,Diclofenac 50 mg tablet,Analgesics,2024-01-01,730,High confidence
+LOC02,MED012,Riverside District Hospital,Tramadol 50 mg capsule,Analgesics,2024-01-01,730,High confidence
+LOC02,MED013,Riverside District Hospital,Morphine sulfate 10 mg ampoule,Analgesics,2024-01-01,730,High confidence
+LOC02,MED014,Riverside District Hospital,Amlodipine 5 mg tablet,Cardiovascular,2024-01-01,730,High confidence
+LOC02,MED015,Riverside District Hospital,Atorvastatin 20 mg tablet,Cardiovascular,2024-01-01,730,High confidence
+LOC02,MED016,Riverside District Hospital,Losartan 50 mg tablet,Cardiovascular,2024-01-01,730,High confidence
+LOC02,MED017,Riverside District Hospital,Metoprolol 50 mg tablet,Cardiovascular,2024-01-01,730,High confidence
+LOC02,MED018,Riverside District Hospital,Furosemide 40 mg tablet,Cardiovascular,2024-01-01,730,High confidence
+LOC02,MED019,Riverside District Hospital,Aspirin 75 mg tablet,Cardiovascular,2024-01-01,730,High confidence
+LOC02,MED020,Riverside District Hospital,Metformin 500 mg tablet,Diabetes,2024-01-01,730,High confidence
+LOC02,MED021,Riverside District Hospital,Gliclazide 80 mg tablet,Diabetes,2024-01-01,730,High confidence
+LOC02,MED022,Riverside District Hospital,Insulin glargine 100 IU/mL pen,Diabetes,2024-01-01,730,High confidence
+LOC02,MED023,Riverside District Hospital,Insulin regular 100 IU/mL vial,Diabetes,2024-01-01,730,High confidence
+LOC02,MED024,Riverside District Hospital,Salbutamol inhaler 100 mcg,Respiratory,2024-01-01,730,High confidence
+LOC02,MED025,Riverside District Hospital,Beclometasone inhaler 100 mcg,Respiratory,2024-01-01,730,High confidence
+LOC02,MED026,Riverside District Hospital,Prednisolone 5 mg tablet,Respiratory,2025-05-01,244,Medium confidence
+LOC02,MED027,Riverside District Hospital,Montelukast 10 mg tablet,Respiratory,2024-10-01,456,High confidence
+LOC03,MED001,Northgate Teaching Hospital,Amoxicillin 500 mg capsule,Antibiotics,2024-07-01,548,High confidence
+LOC03,MED002,Northgate Teaching Hospital,Azithromycin 250 mg tablet,Antibiotics,2024-07-01,548,High confidence
+LOC03,MED003,Northgate Teaching Hospital,Cephalexin 500 mg capsule,Antibiotics,2024-07-01,548,High confidence
+LOC03,MED004,Northgate Teaching Hospital,Ciprofloxacin 500 mg tablet,Antibiotics,2024-07-01,548,High confidence
+LOC03,MED005,Northgate Teaching Hospital,Doxycycline 100 mg capsule,Antibiotics,2024-07-01,548,High confidence
+LOC03,MED006,Northgate Teaching Hospital,Co-amoxiclav 625 mg tablet,Antibiotics,2025-03-01,305,Medium confidence
+LOC03,MED007,Northgate Teaching Hospital,Vancomycin 500 mg vial,Antibiotics,2024-07-01,548,High confidence
+LOC03,MED008,Northgate Teaching Hospital,Ceftriaxone 1 g vial,Antibiotics,2024-07-01,548,High confidence
+LOC03,MED009,Northgate Teaching Hospital,Paracetamol 500 mg tablet,Analgesics,2024-07-01,548,High confidence
+LOC03,MED010,Northgate Teaching Hospital,Ibuprofen 400 mg tablet,Analgesics,2024-07-01,548,High confidence
+LOC03,MED011,Northgate Teaching Hospital,Diclofenac 50 mg tablet,Analgesics,2024-07-01,548,High confidence
+LOC03,MED012,Northgate Teaching Hospital,Tramadol 50 mg capsule,Analgesics,2024-07-01,548,High confidence
+LOC03,MED013,Northgate Teaching Hospital,Morphine sulfate 10 mg ampoule,Analgesics,2024-07-01,548,High confidence
+LOC03,MED014,Northgate Teaching Hospital,Amlodipine 5 mg tablet,Cardiovascular,2024-07-01,548,High confidence
+LOC03,MED015,Northgate Teaching Hospital,Atorvastatin 20 mg tablet,Cardiovascular,2024-07-01,548,High confidence
+LOC03,MED016,Northgate Teaching Hospital,Losartan 50 mg tablet,Cardiovascular,2024-07-01,548,High confidence
+LOC03,MED017,Northgate Teaching Hospital,Metoprolol 50 mg tablet,Cardiovascular,2024-07-01,548,High confidence
+LOC03,MED018,Northgate Teaching Hospital,Furosemide 40 mg tablet,Cardiovascular,2024-07-01,548,High confidence
+LOC03,MED019,Northgate Teaching Hospital,Aspirin 75 mg tablet,Cardiovascular,2024-07-01,548,High confidence
+LOC03,MED020,Northgate Teaching Hospital,Metformin 500 mg tablet,Diabetes,2024-07-01,548,High confidence
+LOC03,MED021,Northgate Teaching Hospital,Gliclazide 80 mg tablet,Diabetes,2024-07-01,548,High confidence
+LOC03,MED022,Northgate Teaching Hospital,Insulin glargine 100 IU/mL pen,Diabetes,2025-01-15,350,Medium confidence
+LOC03,MED023,Northgate Teaching Hospital,Insulin regular 100 IU/mL vial,Diabetes,2024-07-01,548,High confidence
+LOC03,MED024,Northgate Teaching Hospital,Salbutamol inhaler 100 mcg,Respiratory,2024-07-01,548,High confidence
+LOC03,MED025,Northgate Teaching Hospital,Beclometasone inhaler 100 mcg,Respiratory,2024-07-01,548,High confidence
+LOC03,MED026,Northgate Teaching Hospital,Prednisolone 5 mg tablet,Respiratory,2024-07-01,548,High confidence
+LOC03,MED027,Northgate Teaching Hospital,Montelukast 10 mg tablet,Respiratory,2024-07-01,548,High confidence

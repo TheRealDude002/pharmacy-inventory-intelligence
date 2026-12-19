@@ -1,0 +1,9 @@
+numpy>=1.26
+pandas>=2.1
+scipy>=1.11
+# legacy baselines (pharmacy_inventory.legacy): the evaluation imports statsmodels
+statsmodels>=0.14
+# optional: figures from pharmacy_inventory.generator.validate --figures
+# matplotlib>=3.8
+# tests
+pytest>=8

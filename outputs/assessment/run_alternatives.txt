@@ -1,0 +1,24 @@
+glm                  49s WAPE_s=4.58 bias=+0.88 LT=8.56 M=6.79
+glm_plain            45s WAPE_s=11.06 bias=+6.45 LT=11.00 M=10.22
+glm_nosurge          47s WAPE_s=10.71 bias=+6.19 LT=10.35 M=9.95
+glm_noshift          46s WAPE_s=4.85 bias=+0.99 LT=8.75 M=6.99
+glm_nolevel          47s WAPE_s=4.33 bias=+0.75 LT=8.49 M=6.62
+glm_zerofill         48s WAPE_s=9.18 bias=-4.47 LT=12.96 M=11.77
+glm_nopool           56s WAPE_s=11.47 bias=+5.24 LT=10.11 M=12.14
+glm_h1               48s WAPE_s=7.22 bias=+0.45 LT=10.62 M=9.65
+glm_h2               50s WAPE_s=5.15 bias=+0.62 LT=9.30 M=7.60
+glm_h4               45s WAPE_s=5.14 bias=+1.48 LT=8.29 M=6.48
+gbm                  98s WAPE_s=13.36 bias=+10.00 LT=12.66 M=12.33
+gbm_no_lastyear      91s WAPE_s=13.41 bias=+9.84 LT=12.65 M=12.35
+snaive364             9s WAPE_s=16.43 bias=+7.37 LT=15.65 M=13.73
+tsb                   6s WAPE_s=19.68 bias=+1.15 LT=10.93 M=11.26
+weekday56             6s WAPE_s=12.83 bias=+5.36 LT=12.39 M=11.71
+flat28                5s WAPE_s=19.15 bias=+3.73 LT=11.29 M=10.85
+legacy               98s WAPE_s=13.52 bias=+2.41 LT=15.39 M=12.16
+ens_glm_gbm           5s WAPE_s=8.24 bias=+5.44 LT=9.15 M=8.39
+ens_glm_wd56          4s WAPE_s=7.42 bias=+3.12 LT=9.49 M=8.06
+ens_glm_legacy        5s WAPE_s=7.97 bias=+1.64 LT=11.06 M=8.56
+oracle                8s WAPE_s=0.00 bias=+0.00 LT=7.69 M=5.60
+daily glm
+daily gbm
+DONE

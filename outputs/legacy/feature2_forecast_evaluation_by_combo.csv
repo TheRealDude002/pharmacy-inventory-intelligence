@@ -1,0 +1,82 @@
+stockout_in_28d_before_train_cutoff,location_id,medicine_id,medicine_name,therapeutic_category,history_days_at_train_cutoff,test_days,zero_actual_days_excluded_from_mape,MAE_units,MAPE_pct,baseline_flat28_MAE,baseline_flat28_MAPE_pct,actual_units_test_window,forecast_units_test_window,data_confidence
+False,LOC01,MED001,Amoxicillin 500 mg capsule,Antibiotics,701,30,0,35.61,22.0,55.69,33.9,4594,3971.4,High confidence
+False,LOC01,MED002,Azithromycin 250 mg tablet,Antibiotics,701,30,0,16.94,20.6,27.31,31.1,2504,2445.6,High confidence
+False,LOC01,MED003,Cephalexin 500 mg capsule,Antibiotics,701,30,0,29.43,35.6,27.05,31.1,2515,2113.5,High confidence
+False,LOC01,MED004,Ciprofloxacin 500 mg tablet,Antibiotics,701,30,0,8.26,16.4,14.5,30.9,1436,1370.3,High confidence
+False,LOC01,MED005,Doxycycline 100 mg capsule,Antibiotics,701,30,1,8.08,15.5,13.55,31.6,1102,990.0,High confidence
+False,LOC01,MED006,Co-amoxiclav 625 mg tablet,Antibiotics,701,30,1,15.62,25.1,22.06,36.2,1672,1621.2,High confidence
+False,LOC01,MED007,Vancomycin 500 mg vial,Antibiotics,610,30,0,3.84,50.0,3.39,48.0,279,275.8,High confidence
+False,LOC01,MED008,Ceftriaxone 1 g vial,Antibiotics,701,30,0,4.04,40.1,4.53,40.3,523,523.3,High confidence
+False,LOC01,MED009,Paracetamol 500 mg tablet,Analgesics,701,30,1,55.04,21.3,66.01,31.6,6161,5902.9,High confidence
+False,LOC01,MED010,Ibuprofen 400 mg tablet,Analgesics,701,30,1,19.59,11.0,44.6,32.3,4213,3869.6,High confidence
+False,LOC01,MED011,Diclofenac 50 mg tablet,Analgesics,701,30,1,20.55,23.2,23.37,31.9,2267,2398.2,High confidence
+False,LOC01,MED012,Tramadol 50 mg capsule,Analgesics,701,30,0,5.19,12.1,5.92,13.5,1340,1355.3,High confidence
+False,LOC01,MED013,Morphine sulfate 10 mg ampoule,Analgesics,701,30,1,3.92,32.3,4.0,33.0,364,318.9,High confidence
+False,LOC01,MED014,Amlodipine 5 mg tablet,Cardiovascular,701,30,0,13.06,11.6,10.51,9.9,3222,2844.1,High confidence
+False,LOC01,MED015,Atorvastatin 20 mg tablet,Cardiovascular,701,30,0,24.63,20.3,12.57,10.7,3757,3993.0,High confidence
+False,LOC01,MED016,Losartan 50 mg tablet,Cardiovascular,701,30,1,23.71,19.7,17.07,13.7,2928,2848.0,High confidence
+False,LOC01,MED017,Metoprolol 50 mg tablet,Cardiovascular,701,30,0,7.83,11.1,8.84,13.7,2012,1872.6,High confidence
+False,LOC01,MED018,Furosemide 40 mg tablet,Cardiovascular,701,30,0,6.39,8.2,8.88,11.2,2331,2286.9,High confidence
+False,LOC01,MED019,Aspirin 75 mg tablet,Cardiovascular,701,30,0,7.6,8.0,8.96,9.7,2796,2710.7,High confidence
+False,LOC01,MED020,Metformin 500 mg tablet,Diabetes,701,30,1,18.9,8.6,25.9,14.2,4214,4201.3,High confidence
+False,LOC01,MED021,Gliclazide 80 mg tablet,Diabetes,701,30,0,7.27,13.8,7.55,14.1,1585,1528.9,High confidence
+False,LOC01,MED022,Insulin glargine 100 IU/mL pen,Diabetes,701,30,1,5.95,31.9,5.35,26.0,540,511.7,High confidence
+False,LOC01,MED023,Insulin regular 100 IU/mL vial,Diabetes,701,30,0,4.15,20.5,4.35,21.1,671,636.3,High confidence
+True,LOC01,MED024,Salbutamol inhaler 100 mcg,Respiratory,701,30,3,11.63,36.7,14.75,53.7,671,714.4,High confidence
+False,LOC01,MED025,Beclometasone inhaler 100 mcg,Respiratory,427,30,1,4.64,33.1,5.78,58.5,500,422.1,High confidence
+False,LOC01,MED026,Prednisolone 5 mg tablet,Respiratory,701,30,0,12.3,18.5,17.17,34.3,1931,1879.7,High confidence
+False,LOC01,MED027,Montelukast 10 mg tablet,Respiratory,701,30,1,6.8,18.9,9.03,34.6,795,729.4,High confidence
+True,LOC02,MED001,Amoxicillin 500 mg capsule,Antibiotics,701,30,3,42.27,32.6,75.38,61.0,3233,3110.8,High confidence
+False,LOC02,MED002,Azithromycin 250 mg tablet,Antibiotics,701,30,0,10.21,15.9,23.44,38.2,1734,1504.5,High confidence
+False,LOC02,MED003,Cephalexin 500 mg capsule,Antibiotics,701,30,0,11.97,19.8,21.62,37.6,1881,1592.6,High confidence
+False,LOC02,MED004,Ciprofloxacin 500 mg tablet,Antibiotics,701,30,0,6.81,18.0,11.07,31.6,1035,834.9,High confidence
+False,LOC02,MED005,Doxycycline 100 mg capsule,Antibiotics,701,30,0,6.81,24.2,8.63,31.9,912,985.4,High confidence
+True,LOC02,MED006,Co-amoxiclav 625 mg tablet,Antibiotics,701,30,4,16.21,22.2,25.33,39.7,1462,1369.8,High confidence
+False,LOC02,MED007,Vancomycin 500 mg vial,Antibiotics,701,30,0,2.72,35.9,2.35,32.7,263,266.6,High confidence
+True,LOC02,MED008,Ceftriaxone 1 g vial,Antibiotics,701,30,8,7.69,21.4,7.94,35.2,386,497.9,High confidence
+False,LOC02,MED009,Paracetamol 500 mg tablet,Analgesics,701,30,8,72.86,22.9,83.03,32.6,4018,4374.2,High confidence
+True,LOC02,MED010,Ibuprofen 400 mg tablet,Analgesics,701,30,2,32.94,23.4,46.43,37.1,3035,2732.7,High confidence
+False,LOC02,MED011,Diclofenac 50 mg tablet,Analgesics,701,30,0,12.4,24.0,15.98,37.6,1736,1758.0,High confidence
+False,LOC02,MED012,Tramadol 50 mg capsule,Analgesics,701,30,0,5.26,15.3,5.89,17.1,1016,926.2,High confidence
+False,LOC02,MED013,Morphine sulfate 10 mg ampoule,Analgesics,701,30,0,3.12,35.4,3.52,37.5,309,261.9,High confidence
+False,LOC02,MED014,Amlodipine 5 mg tablet,Cardiovascular,701,30,0,11.48,11.1,15.14,16.4,2595,2374.1,High confidence
+False,LOC02,MED015,Atorvastatin 20 mg tablet,Cardiovascular,701,30,0,10.84,25.7,13.25,31.8,2606,2588.2,High confidence
+False,LOC02,MED016,Losartan 50 mg tablet,Cardiovascular,701,30,0,7.49,12.7,6.97,11.6,1851,1862.6,High confidence
+False,LOC02,MED017,Metoprolol 50 mg tablet,Cardiovascular,701,30,0,10.62,19.5,6.7,12.7,1564,1349.8,High confidence
+False,LOC02,MED018,Furosemide 40 mg tablet,Cardiovascular,701,30,0,16.2,25.1,8.03,12.7,1856,1774.9,High confidence
+False,LOC02,MED019,Aspirin 75 mg tablet,Cardiovascular,701,30,0,9.82,13.5,10.1,14.7,2357,2354.2,High confidence
+False,LOC02,MED020,Metformin 500 mg tablet,Diabetes,701,30,0,9.94,9.5,10.47,10.4,3048,2868.8,High confidence
+False,LOC02,MED021,Gliclazide 80 mg tablet,Diabetes,701,30,1,8.04,17.5,8.72,19.2,1125,1074.3,High confidence
+False,LOC02,MED022,Insulin glargine 100 IU/mL pen,Diabetes,701,30,1,4.04,20.9,4.04,22.1,469,394.7,High confidence
+False,LOC02,MED023,Insulin regular 100 IU/mL vial,Diabetes,701,30,0,4.28,27.1,3.3,21.6,512,491.8,High confidence
+False,LOC02,MED024,Salbutamol inhaler 100 mcg,Respiratory,701,30,1,6.81,31.0,8.67,60.6,657,647.1,High confidence
+False,LOC02,MED025,Beclometasone inhaler 100 mcg,Respiratory,701,30,0,3.64,39.5,4.52,59.5,349,317.1,High confidence
+False,LOC02,MED026,Prednisolone 5 mg tablet,Respiratory,215,30,1,6.56,12.7,12.57,28.5,1414,1414.3,Medium confidence
+False,LOC02,MED027,Montelukast 10 mg tablet,Respiratory,427,30,0,4.94,29.4,4.3,30.0,474,389.7,High confidence
+False,LOC03,MED001,Amoxicillin 500 mg capsule,Antibiotics,519,30,1,39.6,26.0,52.43,33.8,4032,3409.1,High confidence
+False,LOC03,MED002,Azithromycin 250 mg tablet,Antibiotics,519,30,3,23.36,18.9,33.23,35.8,2166,2018.8,High confidence
+False,LOC03,MED003,Cephalexin 500 mg capsule,Antibiotics,519,30,0,22.5,26.5,28.0,34.0,2473,1897.9,High confidence
+False,LOC03,MED004,Ciprofloxacin 500 mg tablet,Antibiotics,519,30,2,21.67,42.2,19.23,36.5,1355,1064.1,High confidence
+False,LOC03,MED005,Doxycycline 100 mg capsule,Antibiotics,519,30,1,9.94,23.4,11.72,32.1,1149,1141.2,High confidence
+False,LOC03,MED006,Co-amoxiclav 625 mg tablet,Antibiotics,276,30,0,18.0,27.6,19.85,30.7,1828,1317.5,Medium confidence
+False,LOC03,MED007,Vancomycin 500 mg vial,Antibiotics,519,30,3,2.81,40.9,2.77,38.1,177,167.8,High confidence
+False,LOC03,MED008,Ceftriaxone 1 g vial,Antibiotics,519,30,0,3.45,18.3,3.45,19.5,589,569.7,High confidence
+True,LOC03,MED009,Paracetamol 500 mg tablet,Analgesics,519,30,0,39.22,22.7,58.69,32.9,5367,6312.9,High confidence
+False,LOC03,MED010,Ibuprofen 400 mg tablet,Analgesics,519,30,2,43.0,22.8,48.05,33.1,3756,3744.5,High confidence
+False,LOC03,MED011,Diclofenac 50 mg tablet,Analgesics,519,30,0,14.47,21.1,19.05,31.2,2051,1960.0,High confidence
+False,LOC03,MED012,Tramadol 50 mg capsule,Analgesics,519,30,1,8.98,20.9,8.19,17.3,1134,1064.7,High confidence
+False,LOC03,MED013,Morphine sulfate 10 mg ampoule,Analgesics,519,30,0,2.4,24.1,2.83,30.0,346,360.0,High confidence
+False,LOC03,MED014,Amlodipine 5 mg tablet,Cardiovascular,519,30,0,19.6,18.0,13.43,13.0,3251,3331.0,High confidence
+False,LOC03,MED015,Atorvastatin 20 mg tablet,Cardiovascular,519,30,0,8.41,8.5,12.02,12.7,2970,2904.2,High confidence
+False,LOC03,MED016,Losartan 50 mg tablet,Cardiovascular,519,30,0,11.9,15.5,5.98,7.8,2262,2183.1,High confidence
+False,LOC03,MED017,Metoprolol 50 mg tablet,Cardiovascular,519,30,0,10.59,16.5,8.51,13.3,1843,1678.6,High confidence
+False,LOC03,MED018,Furosemide 40 mg tablet,Cardiovascular,519,30,1,9.83,12.3,11.9,15.0,2022,2067.9,High confidence
+False,LOC03,MED019,Aspirin 75 mg tablet,Cardiovascular,519,30,0,13.41,15.9,11.43,13.6,2550,2439.5,High confidence
+False,LOC03,MED020,Metformin 500 mg tablet,Diabetes,519,30,1,49.1,41.0,18.96,12.7,3310,3457.1,High confidence
+False,LOC03,MED021,Gliclazide 80 mg tablet,Diabetes,519,30,1,8.65,15.2,9.13,15.8,1418,1373.8,High confidence
+False,LOC03,MED022,Insulin glargine 100 IU/mL pen,Diabetes,321,30,1,3.53,23.1,3.97,26.2,455,475.0,Medium confidence
+False,LOC03,MED023,Insulin regular 100 IU/mL vial,Diabetes,519,30,0,3.75,34.4,3.67,41.5,452,453.4,High confidence
+False,LOC03,MED024,Salbutamol inhaler 100 mcg,Respiratory,519,30,4,8.28,31.7,7.35,33.4,538,530.5,High confidence
+False,LOC03,MED025,Beclometasone inhaler 100 mcg,Respiratory,519,30,3,6.03,31.8,5.98,36.7,415,434.2,High confidence
+False,LOC03,MED026,Prednisolone 5 mg tablet,Respiratory,519,30,0,15.7,32.5,11.9,36.0,1394,1237.7,High confidence
+False,LOC03,MED027,Montelukast 10 mg tablet,Respiratory,519,30,0,4.91,23.5,4.67,27.8,600,482.1,High confidence

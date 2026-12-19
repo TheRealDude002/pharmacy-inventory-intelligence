@@ -1,0 +1,11 @@
+c (dev, observed): {'ALL': 0.0278, 'Analgesics': 0.0447, 'Antibiotics': 0.0439, 'Cardiovascular': 0.0181, 'Diabetes': 0.011, 'Respiratory': 0.0196}
+development NB(c from observed data)                 service= 91.9%  excess stock= 24.0% of demand  safety stock= 29.4% of forecast
+development empirical ratio (dev, vs true demand)    service= 94.9%  excess stock= 31.1% of demand  safety stock= 37.7% of forecast
+holdout     NB(c from observed data)                 service= 99.1%  excess stock= 28.7% of demand  safety stock= 29.1% of forecast
+holdout     empirical ratio (dev, vs true demand)    service= 99.1%  excess stock= 37.0% of demand  safety stock= 37.6% of forecast
+all         NB(c from observed data)                 service= 94.0%  excess stock= 25.3% of demand  safety stock= 29.3% of forecast
+all         empirical ratio (dev, vs true demand)    service= 96.1%  excess stock= 32.8% of demand  safety stock= 37.6% of forecast
+nominal 0.8: realised service vs TRUE demand  all=87.1%  dev=83.4%  holdout=96.5%
+nominal 0.9: realised service vs TRUE demand  all=91.8%  dev=89.0%  holdout=98.8%
+nominal 0.95: realised service vs TRUE demand  all=94.0%  dev=91.9%  holdout=99.1%
+nominal 0.99: realised service vs TRUE demand  all=96.7%  dev=95.7%  holdout=99.3%

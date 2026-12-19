@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pharmacy-inventory-intelligence"
+version = "0.1.0"
+description = "Demand forecasting, service-level reordering and expiry-risk projection for hospital pharmacy inventory"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.26", "pandas>=2.1", "scipy>=1.11"]
+
+[project.optional-dependencies]
+legacy = ["statsmodels>=0.14"]
+figures = ["matplotlib>=3.8"]
+research = ["statsmodels>=0.14", "scikit-learn>=1.4", "lightgbm>=4.0"]
+dev = ["pytest>=8", "statsmodels>=0.14", "matplotlib>=3.8"]
+
+[tool.setuptools.packages.find]
+include = ["pharmacy_inventory*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: regenerates the dataset (about 10 s)"]

@@ -1,0 +1,120 @@
+location_id,medicine_id,medicine_name,therapeutic_category,location_name,fefo_rank,batch_id,expiry_date,quantity_on_hand,arrival_date,instruction,history_days_available,data_confidence
+LOC01,MED002,Azithromycin 250 mg tablet,Antibiotics,City General Hospital,1,LOC01-MED002-B033,2026-09-27,1281,2025-12-31,Dispense this batch first,730,High confidence
+LOC01,MED002,Azithromycin 250 mg tablet,Antibiotics,City General Hospital,2,LOC01-MED002-B032,2027-08-01,473,2025-12-17,Dispense after rank 1 (LOC01-MED002-B033),730,High confidence
+LOC01,MED004,Ciprofloxacin 500 mg tablet,Antibiotics,City General Hospital,1,LOC01-MED004-B036,2027-06-08,268,2025-12-24,Dispense this batch first,730,High confidence
+LOC01,MED004,Ciprofloxacin 500 mg tablet,Antibiotics,City General Hospital,2,LOC01-MED004-B035,2027-10-16,47,2025-12-10,Dispense after rank 1 (LOC01-MED004-B036),730,High confidence
+LOC01,MED004,Ciprofloxacin 500 mg tablet,Antibiotics,City General Hospital,3,LOC01-MED004-B034,2027-12-02,118,2025-11-26,Dispense after rank 2 (LOC01-MED004-B035),730,High confidence
+LOC01,MED004,Ciprofloxacin 500 mg tablet,Antibiotics,City General Hospital,4,LOC01-MED004-B033,2028-03-16,171,2025-11-05,Dispense after rank 3 (LOC01-MED004-B034),730,High confidence
+LOC01,MED005,Doxycycline 100 mg capsule,Antibiotics,City General Hospital,1,LOC01-MED005-B022,2027-11-07,308,2025-12-17,Dispense this batch first,730,High confidence
+LOC01,MED005,Doxycycline 100 mg capsule,Antibiotics,City General Hospital,2,LOC01-MED005-B021,2028-05-05,281,2025-11-19,Dispense after rank 1 (LOC01-MED005-B022),730,High confidence
+LOC01,MED007,Vancomycin 500 mg vial,Antibiotics,City General Hospital,1,LOC01-MED007-B031,2026-11-02,183,2025-12-31,Dispense this batch first,639,High confidence
+LOC01,MED007,Vancomycin 500 mg vial,Antibiotics,City General Hospital,2,LOC01-MED007-B030,2027-03-22,49,2025-12-03,Dispense after rank 1 (LOC01-MED007-B031),639,High confidence
+LOC01,MED009,Paracetamol 500 mg tablet,Analgesics,City General Hospital,1,LOC01-MED009-B025,2028-04-27,1342,2025-12-12,Dispense this batch first,730,High confidence
+LOC01,MED009,Paracetamol 500 mg tablet,Analgesics,City General Hospital,2,LOC01-MED009-B022,2028-10-14,1320,2025-09-19,Dispense after rank 1 (LOC01-MED009-B025),730,High confidence
+LOC01,MED010,Ibuprofen 400 mg tablet,Analgesics,City General Hospital,1,LOC01-MED010-B026,2026-01-26,1392,2025-12-06,Dispense this batch first,730,High confidence
+LOC01,MED010,Ibuprofen 400 mg tablet,Analgesics,City General Hospital,2,LOC01-MED010-B025,2028-07-20,1006,2025-11-15,Dispense after rank 1 (LOC01-MED010-B026),730,High confidence
+LOC01,MED011,Diclofenac 50 mg tablet,Analgesics,City General Hospital,1,LOC01-MED011-B026,2028-04-16,1269,2025-12-20,Dispense this batch first,730,High confidence
+LOC01,MED011,Diclofenac 50 mg tablet,Analgesics,City General Hospital,2,LOC01-MED011-B024,2028-08-17,349,2025-10-27,Dispense after rank 1 (LOC01-MED011-B026),730,High confidence
+LOC01,MED012,Tramadol 50 mg capsule,Analgesics,City General Hospital,1,LOC01-MED012-B034,2027-08-05,23,2025-11-22,Dispense this batch first,730,High confidence
+LOC01,MED012,Tramadol 50 mg capsule,Analgesics,City General Hospital,2,LOC01-MED012-B033,2028-06-23,314,2025-11-01,Dispense after rank 1 (LOC01-MED012-B034),730,High confidence
+LOC01,MED013,Morphine sulfate 10 mg ampoule,Analgesics,City General Hospital,1,LOC01-MED013-B032,2027-09-20,212,2025-12-25,Dispense this batch first,730,High confidence
+LOC01,MED013,Morphine sulfate 10 mg ampoule,Analgesics,City General Hospital,2,LOC01-MED013-B030,2027-11-12,47,2025-11-06,Dispense after rank 1 (LOC01-MED013-B032),730,High confidence
+LOC01,MED014,Amlodipine 5 mg tablet,Cardiovascular,City General Hospital,1,LOC01-MED014-B027,2028-08-24,2004,2025-12-25,Dispense this batch first,730,High confidence
+LOC01,MED014,Amlodipine 5 mg tablet,Cardiovascular,City General Hospital,2,LOC01-MED014-B020,2028-11-26,338,2025-06-15,Dispense after rank 1 (LOC01-MED014-B027),730,High confidence
+LOC01,MED015,Atorvastatin 20 mg tablet,Cardiovascular,City General Hospital,1,LOC01-MED015-B025,2028-03-23,1242,2025-12-11,Dispense this batch first,730,High confidence
+LOC01,MED015,Atorvastatin 20 mg tablet,Cardiovascular,City General Hospital,2,LOC01-MED015-B024,2028-08-15,791,2025-11-13,Dispense after rank 1 (LOC01-MED015-B025),730,High confidence
+LOC01,MED016,Losartan 50 mg tablet,Cardiovascular,City General Hospital,1,LOC01-MED016-B034,2028-08-28,1496,2025-12-25,Dispense this batch first,730,High confidence
+LOC01,MED016,Losartan 50 mg tablet,Cardiovascular,City General Hospital,2,LOC01-MED016-B032,2028-09-01,634,2025-11-13,Dispense after rank 1 (LOC01-MED016-B034),730,High confidence
+LOC01,MED017,Metoprolol 50 mg tablet,Cardiovascular,City General Hospital,1,LOC01-MED017-B034,2028-06-17,307,2025-12-19,Dispense this batch first,730,High confidence
+LOC01,MED017,Metoprolol 50 mg tablet,Cardiovascular,City General Hospital,2,LOC01-MED017-B033,2028-07-04,594,2025-11-28,Dispense after rank 1 (LOC01-MED017-B034),730,High confidence
+LOC01,MED018,Furosemide 40 mg tablet,Cardiovascular,City General Hospital,1,LOC01-MED018-B025,2027-06-26,225,2025-12-04,Dispense this batch first,730,High confidence
+LOC01,MED018,Furosemide 40 mg tablet,Cardiovascular,City General Hospital,2,LOC01-MED018-B023,2027-11-27,422,2025-10-09,Dispense after rank 1 (LOC01-MED018-B025),730,High confidence
+LOC01,MED019,Aspirin 75 mg tablet,Cardiovascular,City General Hospital,1,LOC01-MED019-B022,2028-10-06,670,2025-12-07,Dispense this batch first,730,High confidence
+LOC01,MED019,Aspirin 75 mg tablet,Cardiovascular,City General Hospital,2,LOC01-MED019-B019,2028-10-21,476,2025-08-31,Dispense after rank 1 (LOC01-MED019-B022),730,High confidence
+LOC01,MED020,Metformin 500 mg tablet,Diabetes,City General Hospital,1,LOC01-MED020-B020,2028-01-25,1189,2025-12-06,Dispense this batch first,730,High confidence
+LOC01,MED020,Metformin 500 mg tablet,Diabetes,City General Hospital,2,LOC01-MED020-B019,2028-04-01,698,2025-11-01,Dispense after rank 1 (LOC01-MED020-B020),730,High confidence
+LOC01,MED021,Gliclazide 80 mg tablet,Diabetes,City General Hospital,1,LOC01-MED021-B024,2027-12-30,1170,2025-12-24,Dispense this batch first,730,High confidence
+LOC01,MED021,Gliclazide 80 mg tablet,Diabetes,City General Hospital,2,LOC01-MED021-B022,2028-01-27,416,2025-10-29,Dispense after rank 1 (LOC01-MED021-B024),730,High confidence
+LOC01,MED023,Insulin regular 100 IU/mL vial,Diabetes,City General Hospital,1,LOC01-MED023-B032,2027-05-23,100,2025-10-08,Dispense this batch first,730,High confidence
+LOC01,MED023,Insulin regular 100 IU/mL vial,Diabetes,City General Hospital,2,LOC01-MED023-B036,2027-06-11,480,2025-12-31,Dispense after rank 1 (LOC01-MED023-B032),730,High confidence
+LOC01,MED025,Beclometasone inhaler 100 mcg,Respiratory,City General Hospital,1,LOC01-MED025-B025,2027-12-26,7,2025-10-16,Dispense this batch first,456,High confidence
+LOC01,MED025,Beclometasone inhaler 100 mcg,Respiratory,City General Hospital,2,LOC01-MED025-B024,2028-02-03,109,2025-10-02,Dispense after rank 1 (LOC01-MED025-B025),456,High confidence
+LOC01,MED026,Prednisolone 5 mg tablet,Respiratory,City General Hospital,1,LOC01-MED026-B040,2028-04-14,1046,2025-12-30,Dispense this batch first,730,High confidence
+LOC01,MED026,Prednisolone 5 mg tablet,Respiratory,City General Hospital,2,LOC01-MED026-B039,2028-05-20,439,2025-12-09,Dispense after rank 1 (LOC01-MED026-B040),730,High confidence
+LOC02,MED002,Azithromycin 250 mg tablet,Antibiotics,Riverside District Hospital,1,LOC02-MED002-B019,2026-01-27,1895,2025-12-28,Dispense this batch first,730,High confidence
+LOC02,MED002,Azithromycin 250 mg tablet,Antibiotics,Riverside District Hospital,2,LOC02-MED002-B017,2027-07-03,25,2025-11-09,Dispense after rank 1 (LOC02-MED002-B019),730,High confidence
+LOC02,MED004,Ciprofloxacin 500 mg tablet,Antibiotics,Riverside District Hospital,1,LOC02-MED004-B031,2027-06-22,472,2025-12-26,Dispense this batch first,730,High confidence
+LOC02,MED004,Ciprofloxacin 500 mg tablet,Antibiotics,Riverside District Hospital,2,LOC02-MED004-B030,2028-02-08,46,2025-12-05,Dispense after rank 1 (LOC02-MED004-B031),730,High confidence
+LOC02,MED011,Diclofenac 50 mg tablet,Analgesics,Riverside District Hospital,1,LOC02-MED011-B033,2027-12-28,130,2025-12-13,Dispense this batch first,730,High confidence
+LOC02,MED011,Diclofenac 50 mg tablet,Analgesics,Riverside District Hospital,2,LOC02-MED011-B031,2028-05-03,382,2025-11-02,Dispense after rank 1 (LOC02-MED011-B033),730,High confidence
+LOC02,MED012,Tramadol 50 mg capsule,Analgesics,Riverside District Hospital,1,LOC02-MED012-B034,2028-07-17,397,2025-12-20,Dispense this batch first,730,High confidence
+LOC02,MED012,Tramadol 50 mg capsule,Analgesics,Riverside District Hospital,2,LOC02-MED012-B029,2028-07-20,77,2025-08-30,Dispense after rank 1 (LOC02-MED012-B034),730,High confidence
+LOC02,MED017,Metoprolol 50 mg tablet,Cardiovascular,Riverside District Hospital,1,LOC02-MED017-B026,2028-02-26,674,2025-12-16,Dispense this batch first,730,High confidence
+LOC02,MED017,Metoprolol 50 mg tablet,Cardiovascular,Riverside District Hospital,2,LOC02-MED017-B020,2028-04-21,188,2025-06-24,Dispense after rank 1 (LOC02-MED017-B026),730,High confidence
+LOC02,MED019,Aspirin 75 mg tablet,Cardiovascular,Riverside District Hospital,1,LOC02-MED019-B023,2028-07-25,1514,2025-12-19,Dispense this batch first,730,High confidence
+LOC02,MED019,Aspirin 75 mg tablet,Cardiovascular,Riverside District Hospital,2,LOC02-MED019-B022,2028-11-04,598,2025-11-21,Dispense after rank 1 (LOC02-MED019-B023),730,High confidence
+LOC02,MED021,Gliclazide 80 mg tablet,Diabetes,Riverside District Hospital,1,LOC02-MED021-B023,2027-12-16,75,2025-12-02,Dispense this batch first,730,High confidence
+LOC02,MED021,Gliclazide 80 mg tablet,Diabetes,Riverside District Hospital,2,LOC02-MED021-B021,2028-02-21,178,2025-09-27,Dispense after rank 1 (LOC02-MED021-B023),730,High confidence
+LOC02,MED021,Gliclazide 80 mg tablet,Diabetes,Riverside District Hospital,3,LOC02-MED021-B024,2028-03-07,1000,2025-12-30,Dispense after rank 2 (LOC02-MED021-B021),730,High confidence
+LOC02,MED023,Insulin regular 100 IU/mL vial,Diabetes,Riverside District Hospital,1,LOC02-MED023-B062,2027-04-06,43,2025-12-24,Dispense this batch first,730,High confidence
+LOC02,MED023,Insulin regular 100 IU/mL vial,Diabetes,Riverside District Hospital,2,LOC02-MED023-B060,2027-05-16,27,2025-12-10,Dispense after rank 1 (LOC02-MED023-B062),730,High confidence
+LOC02,MED023,Insulin regular 100 IU/mL vial,Diabetes,Riverside District Hospital,3,LOC02-MED023-B059,2027-06-13,43,2025-12-03,Dispense after rank 2 (LOC02-MED023-B060),730,High confidence
+LOC02,MED023,Insulin regular 100 IU/mL vial,Diabetes,Riverside District Hospital,4,LOC02-MED023-B058,2027-08-25,96,2025-11-19,Dispense after rank 3 (LOC02-MED023-B059),730,High confidence
+LOC02,MED024,Salbutamol inhaler 100 mcg,Respiratory,Riverside District Hospital,1,LOC02-MED024-B023,2027-09-23,333,2025-12-17,Dispense this batch first,730,High confidence
+LOC02,MED024,Salbutamol inhaler 100 mcg,Respiratory,Riverside District Hospital,2,LOC02-MED024-B021,2028-04-17,91,2025-10-29,Dispense after rank 1 (LOC02-MED024-B023),730,High confidence
+LOC02,MED026,Prednisolone 5 mg tablet,Respiratory,Riverside District Hospital,1,LOC02-MED026-B007,2027-08-10,431,2025-12-06,Dispense this batch first,244,Medium confidence
+LOC02,MED026,Prednisolone 5 mg tablet,Respiratory,Riverside District Hospital,2,LOC02-MED026-B005,2028-01-17,287,2025-09-20,Dispense after rank 1 (LOC02-MED026-B007),244,Medium confidence
+LOC02,MED026,Prednisolone 5 mg tablet,Respiratory,Riverside District Hospital,3,LOC02-MED026-B003,2028-06-12,218,2025-07-26,Dispense after rank 2 (LOC02-MED026-B005),244,Medium confidence
+LOC03,MED001,Amoxicillin 500 mg capsule,Antibiotics,Northgate Teaching Hospital,1,LOC03-MED001-B018,2026-01-12,2300,2025-12-18,Dispense this batch first,548,High confidence
+LOC03,MED001,Amoxicillin 500 mg capsule,Antibiotics,Northgate Teaching Hospital,2,LOC03-MED001-B017,2026-06-28,110,2025-11-27,Dispense after rank 1 (LOC03-MED001-B018),548,High confidence
+LOC03,MED001,Amoxicillin 500 mg capsule,Antibiotics,Northgate Teaching Hospital,3,LOC03-MED001-B015,2027-01-01,280,2025-10-02,Dispense after rank 2 (LOC03-MED001-B017),548,High confidence
+LOC03,MED002,Azithromycin 250 mg tablet,Antibiotics,Northgate Teaching Hospital,1,LOC03-MED002-B024,2027-04-03,504,2025-12-17,Dispense this batch first,548,High confidence
+LOC03,MED002,Azithromycin 250 mg tablet,Antibiotics,Northgate Teaching Hospital,2,LOC03-MED002-B021,2027-06-14,14,2025-10-15,Dispense after rank 1 (LOC03-MED002-B024),548,High confidence
+LOC03,MED003,Cephalexin 500 mg capsule,Antibiotics,Northgate Teaching Hospital,1,LOC03-MED003-B015,2026-10-06,678,2025-12-18,Dispense this batch first,548,High confidence
+LOC03,MED003,Cephalexin 500 mg capsule,Antibiotics,Northgate Teaching Hospital,2,LOC03-MED003-B014,2026-12-04,96,2025-11-26,Dispense after rank 1 (LOC03-MED003-B015),548,High confidence
+LOC03,MED004,Ciprofloxacin 500 mg tablet,Antibiotics,Northgate Teaching Hospital,1,LOC03-MED004-B016,2027-02-02,321,2025-12-18,Dispense this batch first,548,High confidence
+LOC03,MED004,Ciprofloxacin 500 mg tablet,Antibiotics,Northgate Teaching Hospital,2,LOC03-MED004-B015,2027-08-30,66,2025-11-20,Dispense after rank 1 (LOC03-MED004-B016),548,High confidence
+LOC03,MED004,Ciprofloxacin 500 mg tablet,Antibiotics,Northgate Teaching Hospital,3,LOC03-MED004-B013,2027-09-03,188,2025-09-11,Dispense after rank 2 (LOC03-MED004-B015),548,High confidence
+LOC03,MED005,Doxycycline 100 mg capsule,Antibiotics,Northgate Teaching Hospital,1,LOC03-MED005-B023,2027-12-05,589,2025-12-24,Dispense this batch first,548,High confidence
+LOC03,MED005,Doxycycline 100 mg capsule,Antibiotics,Northgate Teaching Hospital,2,LOC03-MED005-B021,2028-07-12,198,2025-11-12,Dispense after rank 1 (LOC03-MED005-B023),548,High confidence
+LOC03,MED006,Co-amoxiclav 625 mg tablet,Antibiotics,Northgate Teaching Hospital,1,LOC03-MED006-B016,2026-06-23,596,2025-12-29,Dispense this batch first,305,Medium confidence
+LOC03,MED006,Co-amoxiclav 625 mg tablet,Antibiotics,Northgate Teaching Hospital,2,LOC03-MED006-B015,2026-10-07,259,2025-12-15,Dispense after rank 1 (LOC03-MED006-B016),305,Medium confidence
+LOC03,MED010,Ibuprofen 400 mg tablet,Analgesics,Northgate Teaching Hospital,1,LOC03-MED010-B015,2027-07-25,966,2025-12-12,Dispense this batch first,548,High confidence
+LOC03,MED010,Ibuprofen 400 mg tablet,Analgesics,Northgate Teaching Hospital,2,LOC03-MED010-B014,2028-09-08,583,2025-11-14,Dispense after rank 1 (LOC03-MED010-B015),548,High confidence
+LOC03,MED011,Diclofenac 50 mg tablet,Analgesics,Northgate Teaching Hospital,1,LOC03-MED011-B019,2028-01-05,1290,2025-12-25,Dispense this batch first,548,High confidence
+LOC03,MED011,Diclofenac 50 mg tablet,Analgesics,Northgate Teaching Hospital,2,LOC03-MED011-B016,2028-03-28,331,2025-10-02,Dispense after rank 1 (LOC03-MED011-B019),548,High confidence
+LOC03,MED012,Tramadol 50 mg capsule,Analgesics,Northgate Teaching Hospital,1,LOC03-MED012-B025,2028-03-02,369,2025-12-20,Dispense this batch first,548,High confidence
+LOC03,MED012,Tramadol 50 mg capsule,Analgesics,Northgate Teaching Hospital,2,LOC03-MED012-B023,2028-06-01,190,2025-11-08,Dispense after rank 1 (LOC03-MED012-B025),548,High confidence
+LOC03,MED014,Amlodipine 5 mg tablet,Cardiovascular,Northgate Teaching Hospital,1,LOC03-MED014-B022,2027-12-15,1958,2025-12-28,Dispense this batch first,548,High confidence
+LOC03,MED014,Amlodipine 5 mg tablet,Cardiovascular,Northgate Teaching Hospital,2,LOC03-MED014-B021,2028-07-22,551,2025-12-07,Dispense after rank 1 (LOC03-MED014-B022),548,High confidence
+LOC03,MED014,Amlodipine 5 mg tablet,Cardiovascular,Northgate Teaching Hospital,3,LOC03-MED014-B019,2028-12-21,554,2025-10-19,Dispense after rank 2 (LOC03-MED014-B021),548,High confidence
+LOC03,MED015,Atorvastatin 20 mg tablet,Cardiovascular,Northgate Teaching Hospital,1,LOC03-MED015-B017,2027-04-30,1529,2025-12-14,Dispense this batch first,548,High confidence
+LOC03,MED015,Atorvastatin 20 mg tablet,Cardiovascular,Northgate Teaching Hospital,2,LOC03-MED015-B015,2028-03-17,5,2025-10-12,Dispense after rank 1 (LOC03-MED015-B017),548,High confidence
+LOC03,MED015,Atorvastatin 20 mg tablet,Cardiovascular,Northgate Teaching Hospital,3,LOC03-MED015-B014,2028-06-19,475,2025-09-07,Dispense after rank 2 (LOC03-MED015-B015),548,High confidence
+LOC03,MED016,Losartan 50 mg tablet,Cardiovascular,Northgate Teaching Hospital,1,LOC03-MED016-B020,2028-08-14,945,2025-12-21,Dispense this batch first,548,High confidence
+LOC03,MED016,Losartan 50 mg tablet,Cardiovascular,Northgate Teaching Hospital,2,LOC03-MED016-B019,2028-11-29,599,2025-11-23,Dispense after rank 1 (LOC03-MED016-B020),548,High confidence
+LOC03,MED017,Metoprolol 50 mg tablet,Cardiovascular,Northgate Teaching Hospital,1,LOC03-MED017-B023,2028-04-02,311,2025-12-18,Dispense this batch first,548,High confidence
+LOC03,MED017,Metoprolol 50 mg tablet,Cardiovascular,Northgate Teaching Hospital,2,LOC03-MED017-B021,2028-06-04,411,2025-11-05,Dispense after rank 1 (LOC03-MED017-B023),548,High confidence
+LOC03,MED018,Furosemide 40 mg tablet,Cardiovascular,Northgate Teaching Hospital,1,LOC03-MED018-B019,2028-01-05,944,2025-12-16,Dispense this batch first,548,High confidence
+LOC03,MED018,Furosemide 40 mg tablet,Cardiovascular,Northgate Teaching Hospital,2,LOC03-MED018-B018,2028-01-07,615,2025-11-20,Dispense after rank 1 (LOC03-MED018-B019),548,High confidence
+LOC03,MED020,Metformin 500 mg tablet,Diabetes,Northgate Teaching Hospital,1,LOC03-MED020-B014,2026-02-12,4753,2025-12-21,Dispense this batch first,548,High confidence
+LOC03,MED020,Metformin 500 mg tablet,Diabetes,Northgate Teaching Hospital,2,LOC03-MED020-B013,2028-02-05,933,2025-11-23,Dispense after rank 1 (LOC03-MED020-B014),548,High confidence
+LOC03,MED021,Gliclazide 80 mg tablet,Diabetes,Northgate Teaching Hospital,1,LOC03-MED021-B033,2026-02-08,638,2025-10-03,Dispense this batch first,548,High confidence
+LOC03,MED021,Gliclazide 80 mg tablet,Diabetes,Northgate Teaching Hospital,2,LOC03-MED021-B031,2026-02-22,1000,2025-08-22,Dispense after rank 1 (LOC03-MED021-B033),548,High confidence
+LOC03,MED021,Gliclazide 80 mg tablet,Diabetes,Northgate Teaching Hospital,3,LOC03-MED021-B032,2026-04-27,1000,2025-09-12,Dispense after rank 2 (LOC03-MED021-B031),548,High confidence
+LOC03,MED021,Gliclazide 80 mg tablet,Diabetes,Northgate Teaching Hospital,4,LOC03-MED021-B016,2027-04-24,181,2025-03-07,Dispense after rank 3 (LOC03-MED021-B032),548,High confidence
+LOC03,MED021,Gliclazide 80 mg tablet,Diabetes,Northgate Teaching Hospital,5,LOC03-MED021-B013,2027-06-14,189,2025-01-24,Dispense after rank 4 (LOC03-MED021-B016),548,High confidence
+LOC03,MED022,Insulin glargine 100 IU/mL pen,Diabetes,Northgate Teaching Hospital,1,LOC03-MED022-B014,2026-12-09,15,2025-12-03,Dispense this batch first,350,Medium confidence
+LOC03,MED022,Insulin glargine 100 IU/mL pen,Diabetes,Northgate Teaching Hospital,2,LOC03-MED022-B015,2027-04-24,400,2025-12-24,Dispense after rank 1 (LOC03-MED022-B014),350,Medium confidence
+LOC03,MED022,Insulin glargine 100 IU/mL pen,Diabetes,Northgate Teaching Hospital,3,LOC03-MED022-B010,2027-06-04,59,2025-08-20,Dispense after rank 2 (LOC03-MED022-B015),350,Medium confidence
+LOC03,MED023,Insulin regular 100 IU/mL vial,Diabetes,Northgate Teaching Hospital,1,LOC03-MED023-B057,2027-02-09,22,2025-12-22,Dispense this batch first,548,High confidence
+LOC03,MED023,Insulin regular 100 IU/mL vial,Diabetes,Northgate Teaching Hospital,2,LOC03-MED023-B058,2027-07-03,120,2025-12-29,Dispense after rank 1 (LOC03-MED023-B057),548,High confidence
+LOC03,MED023,Insulin regular 100 IU/mL vial,Diabetes,Northgate Teaching Hospital,3,LOC03-MED023-B056,2027-08-18,131,2025-12-15,Dispense after rank 2 (LOC03-MED023-B058),548,High confidence
+LOC03,MED025,Beclometasone inhaler 100 mcg,Respiratory,Northgate Teaching Hospital,1,LOC03-MED025-B032,2027-07-31,71,2025-12-26,Dispense this batch first,548,High confidence
+LOC03,MED025,Beclometasone inhaler 100 mcg,Respiratory,Northgate Teaching Hospital,2,LOC03-MED025-B031,2027-12-31,86,2025-12-05,Dispense after rank 1 (LOC03-MED025-B032),548,High confidence
+LOC03,MED025,Beclometasone inhaler 100 mcg,Respiratory,Northgate Teaching Hospital,3,LOC03-MED025-B023,2028-03-13,21,2025-08-08,Dispense after rank 2 (LOC03-MED025-B031),548,High confidence
+LOC03,MED026,Prednisolone 5 mg tablet,Respiratory,Northgate Teaching Hospital,1,LOC03-MED026-B027,2028-04-10,602,2025-12-28,Dispense this batch first,548,High confidence
+LOC03,MED026,Prednisolone 5 mg tablet,Respiratory,Northgate Teaching Hospital,2,LOC03-MED026-B026,2028-04-28,306,2025-12-17,Dispense after rank 1 (LOC03-MED026-B027),548,High confidence
+LOC03,MED026,Prednisolone 5 mg tablet,Respiratory,Northgate Teaching Hospital,3,LOC03-MED026-B025,2028-06-07,251,2025-11-23,Dispense after rank 2 (LOC03-MED026-B026),548,High confidence
+LOC03,MED027,Montelukast 10 mg tablet,Respiratory,Northgate Teaching Hospital,1,LOC03-MED027-B024,2027-11-30,297,2025-12-27,Dispense this batch first,548,High confidence
+LOC03,MED027,Montelukast 10 mg tablet,Respiratory,Northgate Teaching Hospital,2,LOC03-MED027-B022,2028-01-07,164,2025-11-01,Dispense after rank 1 (LOC03-MED027-B024),548,High confidence
