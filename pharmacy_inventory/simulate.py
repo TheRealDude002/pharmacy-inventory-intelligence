@@ -173,9 +173,69 @@ def dispersion_by_category():
 
 
 # ---------------------------------------------------------------------------
+# Short-dated supply scenarios
+# ---------------------------------------------------------------------------
+# name -> (share of orders short-dated, shortest, longest remaining shelf life in days).
+# A short-dated order gets the smaller of its normal shelf life and a draw from [lo, hi],
+# so a lot that is already short is never lengthened. Applies to orders placed during the
+# run only (starting stock and in-transit orders are left alone).
+SCENARIOS = {
+    "none": None,
+    "short_mix10": (0.10, 60, 120),
+    "short_mix25": (0.25, 60, 120),     # headline
+    "short_mix50": (0.50, 60, 120),
+    "short_cap60": (1.00, 60, 60),      # severe stress: every order capped at 60 days
+}
+
+
+# Demand-collapse scenarios: name -> (share of pairs hit, level their demand falls to, as a
+# fraction of normal). From config.SIM_COLLAPSE_START the hit pairs keep that level for the rest
+# of the run. Which pairs are hit depends only on the seed, so every arm faces the same collapse.
+COLLAPSES = {
+    "collapse_80": (0.20, 0.20),    # headline: demand falls 80%
+    "collapse_50": (0.20, 0.50),
+}
+ALL_SCENARIOS = list(SCENARIOS) + list(COLLAPSES)
+
+
+def collapse_demand(dem: dict, days: pd.DatetimeIndex, name: str, seed: int) -> dict:
+    """Demand paths after a collapse scenario (copies; the input is not modified).
+    Other scenario names return the paths unchanged."""
+    if name not in COLLAPSES:
+        return dem
+    share, level = COLLAPSES[name]
+    keys = sorted(dem)
+    hit = np.random.default_rng([seed, 11]).choice(len(keys), int(round(share * len(keys))), replace=False)
+    hit = {keys[i] for i in hit}
+    after = np.asarray(days >= config.SIM_COLLAPSE_START)
+    out = {}
+    for k, v in dem.items():
+        v = np.array(v, float)
+        if k in hit:
+            v[after] = np.floor(v[after] * level + 0.5)      # whole units, halves round up
+        out[k] = v
+    return out
+
+
+def apply_scenario(dating: np.ndarray, name: str, rng: np.random.Generator) -> np.ndarray:
+    """Shelf life (days) of each potential order after the scenario. ``none`` draws nothing."""
+    if name in COLLAPSES:           # demand scenarios do not touch shelf lives
+        return dating
+    if name not in SCENARIOS:
+        raise ValueError(f"unknown scenario {name!r}; choose from {list(SCENARIOS) + list(COLLAPSES)}")
+    spec = SCENARIOS[name]
+    if spec is None:
+        return dating
+    share, lo, hi = spec
+    short = rng.random(len(dating)) < share
+    replacement = rng.integers(lo, hi + 1, len(dating))
+    return np.where(short, np.minimum(dating, replacement), dating)
+
+
+# ---------------------------------------------------------------------------
 # The simulation
 # ---------------------------------------------------------------------------
-def _build_world(ds, seed):
+def _build_world(ds, seed, scenario="none"):
     start = config.SIM_START
     ab = D.active_batches(ds, start - pd.Timedelta(days=1))
     days = pd.date_range(start, config.SIM_END, freq="D")
@@ -196,21 +256,25 @@ def _build_world(ds, seed):
         rng = np.random.default_rng(seed + i)
         dating = (b["expiry_date"] - b["arrival_date"]).dt.days.to_numpy()
         late = rng.random(len(days)) < config.SIM_DELAY_PROB
-        draws[key] = dict(delay=np.where(late, rng.integers(1, 5, len(days)), 0),
-                          dating=rng.choice(dating, len(days)))
+        delay = np.where(late, rng.integers(1, 5, len(days)), 0)
+        lots = rng.choice(dating, len(days))
+        # own random stream: the default draws above are unchanged, and every arm gets the same lots
+        lots = apply_scenario(lots, scenario, np.random.default_rng([seed, i, 7]))
+        draws[key] = dict(delay=delay, dating=lots)
     return days, combos, draws
 
 
-def simulate(ds, truth, panel, arm: Arm, seed=None, log=None):
+def simulate(ds, truth, panel, arm: Arm, seed=None, log=None, scenario="none"):
     """Run one arm. Returns one row per combo-day: demand, sold, lost, waste, received,
     end-of-day stock and the quantity ordered that day."""
     seed = config.SIM_SEED if seed is None else seed
-    days, specs, draws = _build_world(ds, seed)
+    days, specs, draws = _build_world(ds, seed, scenario)
     state = {k: Combo(k, **s) for k, s in specs.items()}
     c_by_cat = dispersion_by_category()
     source = _forecast_source(arm.forecaster, ds, truth)
     demand = truth.set_index(["location_id", "medicine_id", "date"])["true_demand"].sort_index()
     dem = {k: demand.loc[k].reindex(days).to_numpy(float) for k in state}
+    dem = collapse_demand(dem, days, scenario, seed)
     hist = panel.loc[panel["date"] < config.SIM_START]
     for k, cb in state.items():
         cb.recent = list(hist.loc[(hist["location_id"] == k[0]) & (hist["medicine_id"] == k[1]),
@@ -305,13 +369,21 @@ def summarize_arm(m: pd.DataFrame) -> dict:
 # ---------------------------------------------------------------------------
 # CLI
 # ---------------------------------------------------------------------------
-def _run_arm(name):
+def output_dir(scenario="none") -> Path:
+    """Folder for an arm's daily results: the default folder, or a subfolder per scenario."""
+    base = config.OUTPUT_DIR / "simulation"
+    return base if scenario == "none" else base / scenario
+
+
+def _run_arm(job):
+    name, scenario = job
     ds = D.load()
     panel = D.observed_panel(ds)
     truth = D.load_ground_truth()
     t0 = time.time()
-    daily = simulate(ds, truth, panel, ARMS[name], log=lambda s: print(f"[{name}] {s}", flush=True))
-    out = config.OUTPUT_DIR / "simulation"
+    daily = simulate(ds, truth, panel, ARMS[name], scenario=scenario,
+                     log=lambda s: print(f"[{name}] {s}", flush=True))
+    out = output_dir(scenario)
     out.mkdir(parents=True, exist_ok=True)
     daily.to_csv(out / f"daily_{name}.csv", index=False, lineterminator="\n")
     print(f"[{name}] done in {time.time() - t0:.0f}s", flush=True)
@@ -322,15 +394,18 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--arms", nargs="+", default=list(ARMS), choices=list(ARMS))
     ap.add_argument("--jobs", type=int, default=3)
+    ap.add_argument("--scenario", default="none", choices=ALL_SCENARIOS,
+                    help="stress scenario (short-dated supply or demand collapse); results go to outputs/simulation/<scenario>/")
     a = ap.parse_args(argv)
+    jobs = [(n, a.scenario) for n in a.arms]
     if a.jobs > 1 and len(a.arms) > 1:
         from concurrent.futures import ProcessPoolExecutor
         with ProcessPoolExecutor(a.jobs) as ex:
-            for n in ex.map(_run_arm, a.arms):
+            for n in ex.map(_run_arm, jobs):
                 print("finished", n, flush=True)
     else:
-        for n in a.arms:
-            _run_arm(n)
+        for j in jobs:
+            _run_arm(j)
 
 
 if __name__ == "__main__":

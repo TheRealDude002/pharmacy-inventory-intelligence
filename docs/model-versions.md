@@ -65,9 +65,11 @@ repeated on two fresh worlds (seeds 101 and 202), see
 
 ## Caveats
 
-- **Waste could not be compared.** Simulated waste is identical across arms
-  (120,989), so this simulator says nothing about whether a version wastes less.
-  Short-dated-supply scenarios are on the roadmap.
+- **Waste could not be compared between versions.** Simulated waste is identical
+  across arms in the default run (120,989). Under an 80% demand collapse the first
+  model and the current one waste exactly the same ($121,442), so waste does not
+  separate v1 from v3 either; the difference between them is in stock-outs (see
+  [`simulation.md`](simulation.md#stress-scenarios-for-waste)).
 - **A new persistent rise still takes 6 to 8 weeks to detect.** The fast test
   helps with drops, not rises (a sustained-rise variant was tested and left off).
 - **The holdout was not used for tuning.** The v2 holdout regression is reported
