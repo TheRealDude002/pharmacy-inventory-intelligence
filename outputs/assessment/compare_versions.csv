@@ -1,0 +1,16 @@
+slice,step,before,after,diff,lo,hi
+all,v1 to v2,4.58,4.56,-0.02,-0.18,0.11
+all,v2 to v3,4.56,4.47,-0.08,-0.19,0.0
+all,v1 to v3,4.58,4.47,-0.11,-0.26,0.04
+development,v1 to v2,5.18,5.05,-0.13,-0.31,0.03
+development,v2 to v3,5.05,5.01,-0.04,-0.13,0.03
+development,v1 to v3,5.18,5.01,-0.17,-0.34,0.01
+holdout,v1 to v2,3.16,3.38,0.22,0.13,0.32
+holdout,v2 to v3,3.38,3.19,-0.19,-0.45,0.0
+holdout,v1 to v3,3.16,3.19,0.03,,
+drop-episode pairs,v1 to v2,25.01,24.95,-0.07,-0.63,0.47
+drop-episode pairs,v2 to v3,24.95,19.8,-5.14,-9.97,-1.29
+drop-episode pairs,v1 to v3,25.01,19.8,-5.21,-10.02,-1.21
+other pairs,v1 to v2,4.17,4.14,-0.02,-0.17,0.11
+other pairs,v2 to v3,4.14,4.16,0.02,0.0,0.05
+other pairs,v1 to v3,4.17,4.16,-0.0,-0.15,0.13

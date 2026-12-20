@@ -152,7 +152,9 @@ is the first item on the roadmap.
 Full tables (by category, by site-medicine pair, by origin, calibration) are in
 [`docs/evaluation.md`](docs/evaluation.md). A fuller assessment, with 20 further
 variants, a diagnosis of where the model fails, and estimates for methods that
-could not be run, is in [`docs/model-assessment.md`](docs/model-assessment.md).
+could not be run, is in [`docs/model-assessment.md`](docs/model-assessment.md). What each model
+version added, and what it was worth, is in
+[`docs/model-versions.md`](docs/model-versions.md).
 The raw backtest is in `outputs/evaluation/`.
 
 ## How it works
