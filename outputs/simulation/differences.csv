@@ -34,6 +34,11 @@ glm_new_no_expiry,stockout,-2.15,-2.55,-1.78
 glm_new_no_expiry,waste,0.0,0.0,0.0
 glm_new_no_expiry,lost,-16171.52,-35900.7,-5365.86
 glm_new_no_expiry,inventory,6859.07,4508.08,9477.52
+glm_v1_new,fill,1.64,1.26,2.06
+glm_v1_new,stockout,-2.28,-2.7,-1.87
+glm_v1_new,waste,0.0,0.0,0.0
+glm_v1_new,lost,-16683.16,-35999.51,-5779.9
+glm_v1_new,inventory,6455.71,4320.52,8761.84
 legacy_fc_new,fill,1.47,1.08,1.89
 legacy_fc_new,stockout,-2.08,-2.49,-1.69
 legacy_fc_new,waste,0.0,0.0,0.0
