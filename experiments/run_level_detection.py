@@ -25,6 +25,7 @@ VARIANTS = {
     "fast_nopool": dict(pooling_strength=0.0),                    # v1 + fast level-change test, no pooling
     "fast_pool2500": dict(pooling_strength=2500.0),
     "fast_pool1000": dict(pooling_strength=1000.0),
+    "fast_pool5000": dict(pooling_strength=5000.0),
     "base":        dict(tail_z=0.0),                               # tail test off (the earlier default)
     "dropsOnly":   dict(tail_z=3.5, tail_min_days_up=999, tail_rebound_fast=False),
     "dropsRebound": dict(tail_z=3.5, tail_min_days_up=999, tail_rebound_fast=True),

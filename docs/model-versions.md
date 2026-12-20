@@ -35,12 +35,11 @@ Paired bootstrap intervals for the differences (percentage points):
 
 ## What each change did
 
-**Category pooling (v1 to v2) is neutral overall.** It helps Diabetes,
-Respiratory and Cardiovascular and hurts Analgesics (v1 to v3 by category:
-Diabetes 4.75 to 3.93, Respiratory 8.77 to 8.28, Cardiovascular 3.01 to 2.72,
-Analgesics 3.22 to 3.68, Antibiotics unchanged at 6.93). It is worse on the
-holdout. I would not claim it as an improvement. Its strength has not been
-tuned yet (see below).
+**Category pooling (v1 to v2) is neutral on the original world, and a small gain on fresh ones.**
+It helps Diabetes, Respiratory and Cardiovascular and hurts Analgesics (v1 to v3 by
+category: Diabetes 4.75 to 3.93, Respiratory 8.77 to 8.28, Cardiovascular 3.01 to
+2.72, Analgesics 3.22 to 3.68, Antibiotics unchanged at 6.93). On the original
+world it is worse on the holdout. See [pooling strength](#pooling-strength) below.
 
 **The fast level-change test (v2 to v3) is the real gain.** After demand
 drops sharply, the old model forecast far too high for a month or two. The fast
@@ -76,7 +75,32 @@ repeated on two fresh worlds (seeds 101 and 202), see
 - All of this is on synthetic data. Treat the figures as comparisons between
   versions, not as expected real-world accuracy.
 
+## Pooling strength
+
+Tested on two fresh worlds (seeds 101 and 202, generated after the model was
+built, nothing tuned on them), all with the fast level-change test on. Backtest
+error (weighted absolute %). The default is 5000.
+
+| Seed | Slice | No pooling | 1000 | 5000 (default) |
+|---|---|---|---|---|
+| 101 | All | 6.98 | 6.96 | 6.87 |
+| 101 | Development | 8.36 | 8.33 | 8.18 |
+| 101 | Holdout | 3.68 | 3.70 | 3.75 |
+| 202 | All | 6.01 | 5.83 | 5.78 |
+| 202 | Development | 6.66 | 6.38 | 6.28 |
+| 202 | Holdout | 4.47 | 4.51 | 4.58 |
+
+- Overall error falls with strength in both worlds (0.11 and 0.23 points at 5000),
+  so 5000 is the best of the three tested. I did not test higher values, and the
+  gain was still growing, so a higher one might do better.
+- The holdout gets slightly **worse** with pooling in both worlds (+0.07 and
+  +0.11), the same direction as the original world (+0.22). Three worlds agreeing
+  suggests the Sep-Dec period behaves differently; I have not diagnosed why.
+- No bootstrap intervals were computed for these two worlds, so the gains are
+  consistent in direction but not shown to be significant.
+- Verdict: a small overall gain with a small, consistent holdout cost. Kept on.
+
 ## Open
 
-Pooling strength (0, 1000, 5000) is to be settled on two fresh worlds, one at a
-time, without touching the holdout.
+Strengths above 5000 are untested. Why the holdout period is consistently
+worse with pooling is undiagnosed.
