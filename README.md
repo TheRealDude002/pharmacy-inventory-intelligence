@@ -74,7 +74,7 @@ dates, which most pharmacy information systems already hold.
 | Censoring-aware observation panel | Marks days where dispensing understates demand (empty shelf, missing record) so they are excluded from fitting | `data` | Tested |
 | Demand forecaster | One Poisson regression per medicine, pooled across sites, robust to outbreaks and structural changes | `forecast` | **Backtested** |
 | Uncertainty layer | Turns a forecast into demand quantiles, with error calibrated per therapeutic category | `uncertainty` | Backtested (coverage measured) |
-| Reorder policy | Order-up-to level at a target service level, expiry-aware, rounded to pack size | `policy` | Unit-tested and [simulated](docs/simulation.md) (stock-outs and stock held; waste not testable) |
+| Reorder policy | Order-up-to level at a target service level, expiry-aware, rounded to pack size | `policy` | Unit-tested and [simulated](docs/simulation.md) (stock-outs and stock held; waste only weakly testable, see [stress scenarios](docs/simulation.md#stress-scenarios-for-waste)) |
 | Expiry projection | First-expiry-first-out projection of which batches will go unused, with the probability and expected size of waste | `expiry` | Unit-tested. **Not yet validated against realised waste** |
 | Backtest harness | Rolling-origin evaluation against observed data and the generator's ground truth | `backtest`, `evaluate` | Used for all results below |
 | Synthetic data generator and validator | Reproducible seeded dataset with injected waste, stock-out and imbalance episodes, plus a validation suite | `generator` | All checks pass |
@@ -321,10 +321,13 @@ These matter for how far the results can be trusted.
   used observed data from the development period only, but the repository does
   not contain a log of the tuning runs, and both periods come from the same two
   years of data.
-- **Waste not demonstrated.** The inventory simulation measures stock-outs and
-  stock held (see [`docs/simulation.md`](docs/simulation.md)), but all waste in
-  it came from stock already on the shelf at the start, identical under every
-  policy. The claim that the policy reduces waste is still a design argument.
+- **Waste only weakly demonstrated.** The inventory simulation measures stock-outs
+  and stock held (see [`docs/simulation.md`](docs/simulation.md)). In its default
+  run all waste came from stock already on the shelf at the start, identical under
+  every policy. Short-dated supply changed nothing, and an 80% demand collapse on
+  20% of pairs added only $450 to $1,840 of waste on a $121,000 baseline;
+  expiry-aware ordering looked better but the interval includes zero. The claim
+  that the policy reduces waste is still mostly a design argument.
 - **Uncertainty tails.** Scored against true demand, the negative-binomial
   quantiles under-deliver at high service targets (a nominal 99% delivered 96.7%)
   and in volatile months (a nominal 95% delivered about 92%), because outbreak

@@ -1,6 +1,7 @@
 """Summarise the inventory simulation: per-arm outcomes and paired differences.
 
-Reads outputs/simulation/daily_<arm>.csv (written by `python -m pharmacy_inventory.simulate`),
+Usage: analyze_simulation.py [BASE_ARM [SCENARIO]]
+Reads outputs/simulation/[SCENARIO/]daily_<arm>.csv (written by `python -m pharmacy_inventory.simulate`),
 writes outputs/simulation/summary.csv, differences.csv and prints the tables.
 Differences are paired over site-medicine pairs (same demand, delays and shelf lives
 in every arm) with a bootstrap over pairs for the 95% interval.
@@ -13,7 +14,8 @@ import pandas as pd
 
 from pharmacy_inventory import config, data as D, simulate as S
 
-OUT = config.OUTPUT_DIR / "simulation"
+SCENARIO = sys.argv[2] if len(sys.argv) > 2 else "none"   # short-dated supply scenario folder
+OUT = S.output_dir(SCENARIO)
 BASE = sys.argv[1] if len(sys.argv) > 1 else "legacy"     # arm the others are compared with
 SUFFIX = "" if BASE == "legacy" else f"_vs_{BASE}"
 HOLD_RATE = 0.20          # ASSUMPTION for the illustrative cost: annual holding cost, share of stock value

@@ -1,0 +1,38 @@
+(single costliest pair under the legacy rule, excluded in lost_excl_top_pair: ('LOC01', 'MED022'))
+                   fill  stockout     waste     lost  inventory  orders  pairs  stockout_days  pairs_ever_out  lost_excl_top_pair  cost_lost1x  cost_lost5x
+arm                                                                                                                                                        
+flat28_new         99.8       0.3  121499.4   4608.0    78018.5    5750     78             65              12               995.7     137991.9     156423.9
+glm_fast_new       99.8       0.3  121442.3   3769.7    77003.6    5902     78             59              15               777.2     136941.9     152020.7
+glm_new_no_expiry  99.5       0.7  122829.2  10472.7    76298.7    5857     78            146              17              2777.8     144924.4     186815.1
+glm_v1_new         99.7       0.5  121442.3   9193.7    76399.4    5880     78            105              17              1285.1     142273.9     179048.8
+legacy             98.1       2.5  122421.3  24239.4    70322.3    5747     78            551              69              8400.7     157372.8     254330.3
+
+Difference vs glm_fast_new (arm minus legacy; fill and stockout in points, others in USD)
+metric             fill  inventory     lost  stockout   waste
+arm                                                          
+flat28_new         -0.0     1014.9    838.3       0.0    57.1
+glm_new_no_expiry  -0.3     -704.8   6703.0       0.4  1386.9
+glm_v1_new         -0.1     -604.2   5424.0       0.2     0.0
+legacy             -1.8    -6681.3  20469.7       2.3   978.9
+
+95% intervals
+flat28_new           fill             -0.0  [      -0.0,        0.0]
+flat28_new           stockout          0.0  [      -0.0,        0.1]
+flat28_new           waste            57.1  [       0.0,      171.2]
+flat28_new           lost            838.3  [      25.6,     2418.5]
+flat28_new           inventory      1014.9  [     466.9,     1711.6]
+glm_new_no_expiry    fill             -0.3  [      -0.7,       -0.1]
+glm_new_no_expiry    stockout          0.4  [       0.1,        0.7]
+glm_new_no_expiry    waste          1386.9  [       0.0,     4151.8]
+glm_new_no_expiry    lost           6703.0  [     223.0,    18873.9]
+glm_new_no_expiry    inventory      -704.8  [   -1614.5,      -61.7]
+glm_v1_new           fill             -0.1  [      -0.4,       -0.0]
+glm_v1_new           stockout          0.2  [       0.0,        0.5]
+glm_v1_new           waste             0.0  [       0.0,        0.0]
+glm_v1_new           lost           5424.0  [     115.7,    15828.9]
+glm_v1_new           inventory      -604.2  [   -1376.0,     -138.7]
+legacy               fill             -1.8  [      -2.4,       -1.2]
+legacy               stockout          2.3  [       1.7,        2.9]
+legacy               waste           978.9  [       0.0,     2833.3]
+legacy               lost          20469.7  [    4979.7,    49385.2]
+legacy               inventory     -6681.3  [   -9500.7,    -4261.0]

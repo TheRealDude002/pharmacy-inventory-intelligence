@@ -29,6 +29,11 @@ glm_new_no_expiry,stockout,0.16,0.0,0.39
 glm_new_no_expiry,waste,0.0,0.0,0.0
 glm_new_no_expiry,lost,1609.67,0.0,4727.23
 glm_new_no_expiry,inventory,-168.73,-353.12,-32.84
+glm_v1_new,fill,-0.01,-0.02,-0.0
+glm_v1_new,stockout,0.03,-0.0,0.08
+glm_v1_new,waste,0.0,0.0,0.0
+glm_v1_new,lost,1098.02,0.24,3154.76
+glm_v1_new,inventory,-572.09,-1045.74,-211.96
 legacy,fill,-1.64,-2.06,-1.26
 legacy,stockout,2.32,1.89,2.75
 legacy,waste,0.0,0.0,0.0

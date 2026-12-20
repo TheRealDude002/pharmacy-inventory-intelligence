@@ -148,23 +148,66 @@ reproducible.
 
 ## What it does not show
 
-- **Waste could not be compared.** Waste is identical in every arm (about
-  $120,989, except $57 in two arms), month by month. All of it comes from stock
-  that was already on the shelf or in transit at the start, mostly expiring in
-  April and June. Stock ordered during the simulation did not expire under any
-  approach, including the original rule: shelf lives are mostly a year or more,
-  and every approach turns its stock over in a few weeks. So this run gives no
-  evidence that the new policy reduces waste, and none that it does not.
-  Expiry-aware ordering made no measurable difference to waste, and a small
-  difference to service (new system 105 stock-out days, without expiry awareness
-  140). Testing the expiry cap needs scenarios built to stress it, such as supply
-  of short-dated lots or a demand collapse.
+- **Waste could not be compared in the default run.** Waste is identical in every
+  arm (about $120,989, except $57 in two arms), month by month. All of it comes
+  from stock that was already on the shelf or in transit at the start, mostly
+  expiring in April and June. Stock ordered during the simulation did not expire
+  under any approach, because every approach turns its stock over in a few weeks
+  (median cover 7.6 days, 90th percentile 18). The stress scenarios below add
+  some waste, but only a little: see [Stress scenarios](#stress-scenarios-for-waste).
 - **Dollar totals rest on one item.** One pair, LOC01 insulin glargine at $21.37
   a pen, accounts for 87% of the new system's lost-sales value and 61% of the
   original rule's. Unit-based measures (fill rate, stock-out days, pairs ever out
   of stock) are the reliable comparison. Without that pair, lost-sales value is
   $1,062 for the new system and $10,059
   for the original rule.
+
+## Stress scenarios for waste
+
+`python -m pharmacy_inventory.simulate --scenario NAME ...` re-runs the arms under
+a stress that can make stock expire. Results go to `outputs/simulation/NAME/`; the
+default run is unchanged. Every arm faces the same stress (same seed, same pairs).
+
+**Short-dated supply (`short_mix25`): no effect.** A quarter of orders arrive with 60
+to 120 days of shelf life (never lengthening a lot that is already shorter).
+Waste was identical to the default run (same dollars, same units). With a median
+stock cover of 7.6 days, lots of 60 days or more sell long before they expire. The
+variants `short_mix10`, `short_mix50` and `short_cap60` (every order capped at 60
+days) are defined and tested but were not run: with the same 60 to 120 day range
+or a 60 day cap they would be expected to give the same null result (an
+expectation, not a measurement). In this synthetic world, 3-month dating does not
+cause waste for a pharmacy that turns stock over in about a week.
+
+**Demand collapse (`collapse_80`): small effect.** From 2025-05-01 the demand of 16
+of the 78 pairs (a seeded 20%, the same for every arm) falls permanently to 20% of
+normal. Starting stock and orders in transit are untouched; each arm only sees the
+collapse through its own sales. Waste, in dollars:
+
+| Arm | Default run | Collapse | Extra from the collapse |
+|---|---|---|---|
+| New system, fast test (`glm_fast_new`) | 120,989 | 121,442 | 453 |
+| New system, first model (`glm_v1_new`) | 120,989 | 121,442 | 453 |
+| Flat 28-day forecast (`flat28_new`) | 121,046 | 121,499 | 453 |
+| New system without expiry awareness (`glm_new_no_expiry`) | 120,989 | 122,829 | 1,840 |
+| Original pipeline (`legacy`) | 120,989 | 122,421 | 1,432 |
+
+Paired differences against `glm_fast_new` (95% bootstrap interval over pairs):
+without expiry awareness +$1,387 (0 to 4,152); original pipeline +$979 (0 to 2,833);
+`glm_v1_new` exactly 0 (0 to 0); `flat28_new` +$57 (0 to 171).
+
+What this does and does not show:
+- The collapse adds only about $450 to $1,840 on top of a $121,000 baseline, so
+  waste is still dominated by the starting stock. The $453 is the same in the three
+  arms that use the new policy, so I read it as waste no policy could avoid (stock
+  already ordered or in transit when demand fell); I did not trace it to prove that.
+- Expiry-aware ordering cut the extra waste from about $1,840 to $453 in point
+  terms, but the interval for that difference starts at zero, so this is
+  suggestive, not shown.
+- Faster level-change detection (`glm_fast_new` against `glm_v1_new`) made no
+  difference to waste here. Its benefit in this simulator is fewer stock-outs.
+- One world, one set of 16 pairs, one collapse size. A milder collapse
+  (`collapse_50`) is defined and tested but was not run.
+- Synthetic data. Waste figures are for comparing arms, not expected real losses.
 
 ## How far to trust it
 
@@ -189,4 +232,6 @@ python experiments/analyze_simulation.py              # tables against the origi
 python experiments/analyze_simulation.py glm_new      # tables against the new system
 python experiments/analyze_simulation_detail.py       # lost sales and waste by cause
 python experiments/analyze_simulation_causes.py       # concentration and level changes
+python -m pharmacy_inventory.simulate --scenario collapse_80 --jobs 5 --arms glm_fast_new glm_new_no_expiry glm_v1_new legacy flat28_new
+PYTHONPATH=. python experiments/analyze_simulation.py glm_fast_new collapse_80   # needs the legacy arm
 ```

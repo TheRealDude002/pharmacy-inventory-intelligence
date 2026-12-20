@@ -80,6 +80,7 @@ SIM_END = pd.Timestamp("2025-12-31")
 SIM_REFIT_EVERY_DAYS = 7
 SIM_DELAY_PROB = 0.10         # chance an order arrives 1-4 days late (as in the data)
 SIM_SEED = 20251231
+SIM_COLLAPSE_START = pd.Timestamp("2025-05-01")   # demand-collapse scenarios: the day the drop begins
 
 # ---------------------------------------------------------------------------
 # Expiry alerts and transfers
